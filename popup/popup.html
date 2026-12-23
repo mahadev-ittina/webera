@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WebEra — Classic Web Time Machine</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header class="header">
+        <div class="brand">
+          <img class="brand-icon" src="../icons/icon48.png" alt="WebEra logo" width="28" height="28" />
+          <div class="brand-text">
+            <h1>WebEra</h1>
+            <p class="subtitle">Classic Web Time Machine &bull; v1.0</p>
+          </div>
+        </div>
+        <label class="switch" title="Turn WebEra on or off for this site">
+          <input id="toggle-enabled" type="checkbox" aria-label="Enable WebEra for selected site" />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <nav id="site-switcher" class="site-switcher" role="tablist" aria-label="Choose website"></nav>
+
+      <section id="site-status" class="status-bar" aria-live="polite">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Checking active tab…</span>
+      </section>
+
+      <div id="controls-body">
+        <section class="section">
+          <div class="section-head">
+            <h2 id="era-section-title">Choose Era</h2>
+          </div>
+          <div id="era-grid" class="era-grid" role="radiogroup" aria-label="Website Era"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>Theme Mode</h2>
+          </div>
+          <div class="theme-segmented" role="radiogroup" aria-label="Theme Mode">
+            <button type="button" class="theme-btn" data-theme="light" role="radio" aria-checked="false">
+              Classic Light
+            </button>
+            <button type="button" class="theme-btn" data-theme="dark" role="radio" aria-checked="false">
+              Classic Dark
+            </button>
+            <button type="button" class="theme-btn" data-theme="auto" role="radio" aria-checked="false">
+              Match Site
+            </button>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>Fine-Tune Settings</h2>
+            <button type="button" id="btn-reset" class="link-btn">Reset era</button>
+          </div>
+          <div id="settings-list" class="settings-list"></div>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <span id="save-feedback" class="save-feedback" aria-live="polite">Saved automatically</span>
+        <span class="soon-note">8 classic sites ready</span>
+      </footer>
+    </main>
+
+    <script src="../shared/config.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
