@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "WebEra — Classic Web Time Machine",
-  "version": "1.0.0",
-  "description": "Browse YouTube, Reddit, GitHub, Stack Overflow, Ars Technica, Lifehacker, XDA & Hacker News in authentic classic web eras.",
+  "version": "1.1.0",
+  "description": "Browse YouTube, Reddit, X/Twitter, Facebook, GitHub, Stack Overflow, Ars, Lifehacker, XDA & HN in authentic classic web eras.",
   "permissions": [
     "storage",
     "activeTab"
@@ -12,6 +12,12 @@
     "https://returnyoutubedislikeapi.com/*",
     "https://www.reddit.com/*",
     "https://old.reddit.com/*",
+    "https://x.com/*",
+    "https://www.x.com/*",
+    "https://twitter.com/*",
+    "https://www.twitter.com/*",
+    "https://www.facebook.com/*",
+    "https://web.facebook.com/*",
     "https://github.com/*",
     "https://stackoverflow.com/*",
     "https://arstechnica.com/*",
@@ -74,6 +80,38 @@
       "js": [
         "shared/config.js",
         "content/reddit.js",
+        "content/engine.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://www.x.com/*",
+        "https://twitter.com/*",
+        "https://www.twitter.com/*"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "content/styles/twitter-classic.css"
+      ],
+      "js": [
+        "shared/config.js",
+        "content/twitter.js",
+        "content/engine.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://www.facebook.com/*",
+        "https://web.facebook.com/*"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "content/styles/facebook-classic.css"
+      ],
+      "js": [
+        "shared/config.js",
+        "content/facebook.js",
         "content/engine.js"
       ]
     },
