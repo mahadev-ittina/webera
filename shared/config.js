@@ -4,6 +4,11 @@
   const ALLOWED_GRID_COLUMNS = Object.freeze(['auto', '4', '5', '6']);
   const ALLOWED_THEME_MODES = Object.freeze(['light', 'dark', 'auto']);
   const VIDEO_ID_RE = /^[a-zA-Z0-9_-]{11}$/;
+  const CONTROL_CHARS_RE = /[\u0000-\u001f\u007f]/g;
+  const MAX_STRING_SETTING_LEN = 300;
+  const MAX_MUTED_KEYWORDS = 25;
+  const MAX_KEYWORD_LEN = 40;
+  const FACEBOOK_HOSTNAMES = Object.freeze(['www.facebook.com', 'web.facebook.com']);
 
   const OLD_REDDIT_EXCLUDED_PREFIXES = Object.freeze([
     '/login',
@@ -170,6 +175,131 @@
       hideModernClutter: false,
       sharpCorners: false,
       classicLinks: false,
+    }),
+  });
+
+  const TWITTER_BOOLEAN_KEYS = Object.freeze([
+    'enabled',
+    'chronologicalFeed',
+    'hidePromoted',
+    'squareAvatars',
+    'classicFonts',
+    'classicBlue',
+    'sharpCorners',
+    'hideModernClutter',
+  ]);
+
+  const TWITTER_STRING_KEYS = Object.freeze(['mutedKeywords']);
+
+  const TWITTER_DEFAULT_SETTINGS = Object.freeze({
+    enabled: true,
+    era: '2009',
+    themeMode: 'light',
+    chronologicalFeed: true,
+    hidePromoted: true,
+    squareAvatars: true,
+    classicFonts: true,
+    classicBlue: true,
+    sharpCorners: true,
+    hideModernClutter: true,
+    mutedKeywords: '',
+  });
+
+  const TWITTER_ERA_PRESETS = Object.freeze({
+    '2009': Object.freeze({
+      enabled: true,
+      era: '2009',
+      themeMode: 'light',
+      chronologicalFeed: true,
+      hidePromoted: true,
+      squareAvatars: true,
+      classicFonts: true,
+      classicBlue: true,
+      sharpCorners: true,
+      hideModernClutter: true,
+      mutedKeywords: '',
+    }),
+    '2013': Object.freeze({
+      enabled: true,
+      era: '2013',
+      themeMode: 'light',
+      chronologicalFeed: true,
+      hidePromoted: true,
+      squareAvatars: true,
+      classicFonts: true,
+      classicBlue: true,
+      sharpCorners: true,
+      hideModernClutter: true,
+      mutedKeywords: '',
+    }),
+    modern: Object.freeze({
+      enabled: true,
+      era: 'modern',
+      themeMode: 'auto',
+      chronologicalFeed: false,
+      hidePromoted: false,
+      squareAvatars: false,
+      classicFonts: false,
+      classicBlue: false,
+      sharpCorners: false,
+      hideModernClutter: false,
+      mutedKeywords: '',
+    }),
+  });
+
+  const FACEBOOK_BOOLEAN_KEYS = Object.freeze([
+    'enabled',
+    'chronologicalFeed',
+    'hideSuggested',
+    'classicHeader',
+    'classicFonts',
+    'sharpCorners',
+    'compactFeed',
+    'hideModernClutter',
+  ]);
+
+  const FACEBOOK_STRING_KEYS = Object.freeze(['mutedKeywords']);
+
+  const FACEBOOK_DEFAULT_SETTINGS = Object.freeze({
+    enabled: true,
+    era: '2008',
+    themeMode: 'light',
+    chronologicalFeed: true,
+    hideSuggested: true,
+    classicHeader: true,
+    classicFonts: true,
+    sharpCorners: true,
+    compactFeed: true,
+    hideModernClutter: true,
+    mutedKeywords: '',
+  });
+
+  const FACEBOOK_ERA_PRESETS = Object.freeze({
+    '2008': Object.freeze({
+      enabled: true,
+      era: '2008',
+      themeMode: 'light',
+      chronologicalFeed: true,
+      hideSuggested: true,
+      classicHeader: true,
+      classicFonts: true,
+      sharpCorners: true,
+      compactFeed: true,
+      hideModernClutter: true,
+      mutedKeywords: '',
+    }),
+    modern: Object.freeze({
+      enabled: true,
+      era: 'modern',
+      themeMode: 'auto',
+      chronologicalFeed: false,
+      hideSuggested: false,
+      classicHeader: false,
+      classicFonts: false,
+      sharpCorners: false,
+      compactFeed: false,
+      hideModernClutter: false,
+      mutedKeywords: '',
     }),
   });
 
@@ -571,6 +701,187 @@
       ]),
       defaultSettings: REDDIT_DEFAULT_SETTINGS,
       eraPresets: REDDIT_ERA_PRESETS,
+    }),
+    twitter: Object.freeze({
+      id: 'twitter',
+      name: 'X / Twitter',
+      shortName: 'X/Twit',
+      hostnames: Object.freeze([
+        'x.com',
+        'www.x.com',
+        'twitter.com',
+        'www.twitter.com',
+      ]),
+      sampleUrl: 'x.com',
+      eras: Object.freeze([
+        Object.freeze({
+          id: '2009',
+          badge: '09',
+          label: '2009 Classic',
+          subtitle: 'Sky blue • Update • Star',
+        }),
+        Object.freeze({
+          id: '2013',
+          badge: '13',
+          label: '2013 Classic',
+          subtitle: 'Flat gray • Tweet • Star',
+        }),
+        Object.freeze({
+          id: 'modern',
+          badge: 'Now',
+          label: 'Modern (Off)',
+          subtitle: 'Stock X',
+        }),
+      ]),
+      allowedEras: Object.freeze(['modern', '2009', '2013']),
+      allowedThemeModes: ALLOWED_THEME_MODES,
+      booleanKeys: TWITTER_BOOLEAN_KEYS,
+      stringKeys: TWITTER_STRING_KEYS,
+      attributeMap: Object.freeze({
+        squareAvatars: 'data-webera-square-avatars',
+        classicFonts: 'data-webera-classic-fonts',
+        classicBlue: 'data-webera-classic-blue',
+        sharpCorners: 'data-webera-sharp-corners',
+        hideModernClutter: 'data-webera-hide-clutter',
+      }),
+      settingOptions: Object.freeze([
+        Object.freeze({
+          key: 'chronologicalFeed',
+          type: 'checkbox',
+          label: 'Following feed (chronological)',
+          hint: 'Auto-switches off “For you” on Home',
+        }),
+        Object.freeze({
+          key: 'hidePromoted',
+          type: 'checkbox',
+          label: 'Hide ads & promoted tweets',
+          hint: 'Removes Ad/Promoted timeline rows',
+        }),
+        Object.freeze({
+          key: 'mutedKeywords',
+          type: 'text',
+          label: 'Mute keywords',
+          hint: 'Comma-separated words to hide',
+          placeholder: 'e.g. crypto, giveaway, spoiler',
+        }),
+        Object.freeze({
+          key: 'squareAvatars',
+          type: 'checkbox',
+          label: 'Square profile photos',
+          hint: 'Classic 4px rounded avatars',
+        }),
+        Object.freeze({
+          key: 'classicBlue',
+          type: 'checkbox',
+          label: 'Classic Twitter wordmark & blue',
+          hint: 'Replaces X badge when matched',
+        }),
+        Object.freeze({
+          key: 'classicFonts',
+          type: 'checkbox',
+          label: 'Classic fonts',
+          hint: 'Lucida Grande (09) / Helvetica (13)',
+        }),
+        Object.freeze({
+          key: 'sharpCorners',
+          type: 'checkbox',
+          label: 'Sharp corners',
+          hint: 'Crisp cards, buttons & menus',
+        }),
+        Object.freeze({
+          key: 'hideModernClutter',
+          type: 'checkbox',
+          label: 'Hide Grok, Premium & Views',
+          hint: 'Removes post-era X extras',
+        }),
+      ]),
+      defaultSettings: TWITTER_DEFAULT_SETTINGS,
+      eraPresets: TWITTER_ERA_PRESETS,
+    }),
+    facebook: Object.freeze({
+      id: 'facebook',
+      name: 'Facebook',
+      shortName: 'FB',
+      hostnames: FACEBOOK_HOSTNAMES,
+      sampleUrl: 'www.facebook.com',
+      eras: Object.freeze([
+        Object.freeze({
+          id: '2008',
+          badge: '08',
+          label: '2008–09 Classic',
+          subtitle: 'Blue bar • Lucida • Wall',
+        }),
+        Object.freeze({
+          id: 'modern',
+          badge: 'Now',
+          label: 'Modern (Off)',
+          subtitle: 'Stock Facebook',
+        }),
+      ]),
+      allowedEras: Object.freeze(['modern', '2008']),
+      allowedThemeModes: ALLOWED_THEME_MODES,
+      booleanKeys: FACEBOOK_BOOLEAN_KEYS,
+      stringKeys: FACEBOOK_STRING_KEYS,
+      attributeMap: Object.freeze({
+        classicHeader: 'data-webera-classic-header',
+        classicFonts: 'data-webera-classic-fonts',
+        sharpCorners: 'data-webera-sharp-corners',
+        compactFeed: 'data-webera-compact-feed',
+        hideModernClutter: 'data-webera-hide-clutter',
+      }),
+      settingOptions: Object.freeze([
+        Object.freeze({
+          key: 'chronologicalFeed',
+          type: 'checkbox',
+          label: 'Friends feed (chronological)',
+          hint: 'Opens ?filter=friends&sk=h_chr on /',
+        }),
+        Object.freeze({
+          key: 'hideSuggested',
+          type: 'checkbox',
+          label: 'Hide Suggested & Sponsored',
+          hint: 'Removes Reels, PYMK & ad units',
+        }),
+        Object.freeze({
+          key: 'mutedKeywords',
+          type: 'text',
+          label: 'Mute keywords',
+          hint: 'Comma-separated words to hide',
+          placeholder: 'e.g. reels, sponsored, spoiler',
+        }),
+        Object.freeze({
+          key: 'classicHeader',
+          type: 'checkbox',
+          label: 'Classic #3B5998 blue header',
+          hint: 'Restores 2008–09 navy top bar',
+        }),
+        Object.freeze({
+          key: 'classicFonts',
+          type: 'checkbox',
+          label: 'Classic Lucida Grande font',
+          hint: 'Era Wall & comment typography',
+        }),
+        Object.freeze({
+          key: 'compactFeed',
+          type: 'checkbox',
+          label: 'Compact Wall spacing',
+          hint: 'Tighter post gaps & text scale',
+        }),
+        Object.freeze({
+          key: 'sharpCorners',
+          type: 'checkbox',
+          label: 'Sharp 2px corners',
+          hint: 'Crisp cards, buttons & dialogs',
+        }),
+        Object.freeze({
+          key: 'hideModernClutter',
+          type: 'checkbox',
+          label: 'Hide Reels & Meta AI links',
+          hint: 'Removes post-era shortcuts',
+        }),
+      ]),
+      defaultSettings: FACEBOOK_DEFAULT_SETTINGS,
+      eraPresets: FACEBOOK_ERA_PRESETS,
     }),
     github: Object.freeze({
       id: 'github',
@@ -1021,6 +1332,17 @@
       }
     }
 
+    const stringKeys = site.stringKeys || [];
+    for (let i = 0; i < stringKeys.length; i += 1) {
+      const key = stringKeys[i];
+      if (hasOwn(input, key) && typeof input[key] === 'string') {
+        clean[key] = input[key]
+          .replace(CONTROL_CHARS_RE, '')
+          .trim()
+          .slice(0, MAX_STRING_SETTING_LEN);
+      }
+    }
+
     return clean;
   }
 
@@ -1034,6 +1356,49 @@
 
   function isValidVideoId(videoId) {
     return typeof videoId === 'string' && VIDEO_ID_RE.test(videoId);
+  }
+
+  function parseMutedKeywords(raw) {
+    if (typeof raw !== 'string') {
+      return [];
+    }
+    const cleaned = raw
+      .replace(CONTROL_CHARS_RE, '')
+      .slice(0, MAX_STRING_SETTING_LEN);
+    const parts = cleaned.split(',');
+    const seen = new Set();
+    const result = [];
+    for (let i = 0; i < parts.length; i += 1) {
+      const word = parts[i].trim().toLowerCase().slice(0, MAX_KEYWORD_LEN);
+      if (!word || seen.has(word)) {
+        continue;
+      }
+      seen.add(word);
+      result.push(word);
+      if (result.length >= MAX_MUTED_KEYWORDS) {
+        break;
+      }
+    }
+    return result;
+  }
+
+  function shouldRedirectToFacebookChronological(hostname, pathname, search) {
+    if (typeof hostname !== 'string' || typeof pathname !== 'string') {
+      return false;
+    }
+    const host = hostname.trim().toLowerCase();
+    if (!FACEBOOK_HOSTNAMES.includes(host)) {
+      return false;
+    }
+    if (pathname !== '/') {
+      return false;
+    }
+    const query = typeof search === 'string' ? search : '';
+    const params = new URLSearchParams(query);
+    if (params.has('sk') || params.has('filter')) {
+      return false;
+    }
+    return true;
   }
 
   function shouldRedirectToOldReddit(hostname, pathname) {
@@ -1090,6 +1455,8 @@
     sanitizeSiteSettings,
     getEraPreset,
     isValidVideoId,
+    parseMutedKeywords,
+    shouldRedirectToFacebookChronological,
     shouldRedirectToOldReddit,
     formatCompactCount,
   });
