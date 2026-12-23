@@ -1,0 +1,156 @@
+/*
+ * WebEra — Stack Overflow 2008 Classic Era Stylesheet (v1.0.0)
+ * Strictly scoped to html[data-webera-site="stackoverflow"][data-webera-era].
+ * Archive notes: 2008 launch used Princeton Orange (#F48024), Arial/Liberation Sans,
+ * #F0F0F0 outer wrapper, beveled #E0EAEF/#3E6D8E tags, #758A49 accepted badge, #FFFFCC watched rows.
+ */
+
+/* Era Fonts — Exact 2008 Stack Overflow stack */
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-classic-fonts="true"],
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-classic-fonts="true"] body,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-classic-fonts="true"] body :not(pre):not(code):not(svg):not(path) {
+  font-family: Arial, "Liberation Sans", "DejaVu Sans", sans-serif !important;
+}
+
+/* Remove left sidebar (added in 2018 — didn't exist in 2008!) */
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-hide-left-sidebar="true"] #left-sidebar,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-hide-left-sidebar="true"] .left-sidebar {
+  display: none !important;
+}
+
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-hide-left-sidebar="true"] #content {
+  width: auto !important;
+  max-width: 1100px !important;
+  margin: 0 auto !important;
+  border-left: 1px solid #e0e0e0 !important;
+  border-right: 1px solid #e0e0e0 !important;
+}
+
+/* Sharp Corners */
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-sharp-corners="true"] .s-btn,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-sharp-corners="true"] .s-tag,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-sharp-corners="true"] .post-tag,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-sharp-corners="true"] .s-input,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-sharp-corners="true"] .s-sidebarwidget,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-sharp-corners="true"] .s-post-summary {
+  border-radius: 0 !important;
+}
+
+/* Hide Post-Era Clutter (Teams, Collectives, OverflowAI, Promos) */
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-hide-clutter="true"] .js-dismissable-hero,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-hide-clutter="true"] [data-controller="s-banner"],
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-hide-clutter="true"] .s-sidebarwidget__yellow,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-hide-clutter="true"] #sidebar .js-zone-container,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-hide-clutter="true"] .js-collectives-card,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-hide-clutter="true"] [aria-label*="OverflowAI" i] {
+  display: none !important;
+}
+
+/* Classic #F48024 Princeton Orange top accent bar & primary action button */
+html[data-webera-site="stackoverflow"][data-webera-era] header.s-topbar {
+  border-top: 3px solid #f48024 !important;
+}
+
+html[data-webera-site="stackoverflow"][data-webera-era] .s-btn__primary {
+  background: #f48024 !important;
+  border-color: #d96d16 !important;
+  color: #ffffff !important;
+}
+
+/* Classic 2008 olive-green accepted answer badge (#758A49) */
+html[data-webera-site="stackoverflow"][data-webera-era] .s-post-summary--stats-item.has-answers.has-accepted-answer,
+html[data-webera-site="stackoverflow"][data-webera-era] .status.answered-accepted {
+  background: #758a49 !important;
+  color: #ffffff !important;
+  border-color: #758a49 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* LIGHT PALETTE (2008 Archive)                                               */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="light"],
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="light"] body,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="auto"]:not(.theme-dark),
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="auto"]:not(.theme-dark) body {
+  color-scheme: light !important;
+  background: #f0f0f0 !important;
+  color: #242729 !important;
+}
+
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="light"] #content,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="auto"]:not(.theme-dark) #content {
+  background: #ffffff !important;
+  border-color: #e0e0e0 !important;
+}
+
+/* Signature 2008 beveled blue-gray tags (#E0EAEF / #3E6D8E) */
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="light"][data-webera-classic-tags="true"] .s-tag,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="light"][data-webera-classic-tags="true"] .post-tag,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="auto"]:not(.theme-dark)[data-webera-classic-tags="true"] .s-tag,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="auto"]:not(.theme-dark)[data-webera-classic-tags="true"] .post-tag {
+  background: #e0eaef !important;
+  color: #3e6d8e !important;
+  border-top: 1px solid #eef4f7 !important;
+  border-left: 1px solid #eef4f7 !important;
+  border-bottom: 1px solid #3e6d8e !important;
+  border-right: 1px solid #7f9fb6 !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+}
+
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="light"][data-webera-classic-tags="true"] .s-post-summary--content-title a,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="light"][data-webera-classic-tags="true"] .question-hyperlink,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="auto"]:not(.theme-dark)[data-webera-classic-tags="true"] .s-post-summary--content-title a,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="auto"]:not(.theme-dark)[data-webera-classic-tags="true"] .question-hyperlink {
+  color: #0077cc !important;
+}
+
+/* Classic cream/yellow highlight for watched tags */
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="light"] .s-post-summary__watched,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="auto"]:not(.theme-dark) .s-post-summary__watched {
+  background: #ffffcc !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* DARK PALETTE                                                               */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="dark"],
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="dark"] body,
+html.theme-dark[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="auto"],
+html.theme-dark[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="auto"] body {
+  color-scheme: dark !important;
+  background: #16181b !important;
+  color: #e4e6e8 !important;
+}
+
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="dark"] #content,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="dark"] header.s-topbar,
+html.theme-dark[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="auto"] #content {
+  background: #232629 !important;
+  color: #e4e6e8 !important;
+  border-color: #3a3f45 !important;
+}
+
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="dark"][data-webera-classic-tags="true"] .s-tag,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="dark"][data-webera-classic-tags="true"] .post-tag,
+html.theme-dark[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="auto"][data-webera-classic-tags="true"] .s-tag,
+html.theme-dark[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="auto"][data-webera-classic-tags="true"] .post-tag {
+  background: #2c3e50 !important;
+  color: #9ec5e6 !important;
+  border-top: 1px solid #3c546b !important;
+  border-left: 1px solid #3c546b !important;
+  border-bottom: 1px solid #1a2633 !important;
+  border-right: 1px solid #233344 !important;
+  font-size: 11px !important;
+}
+
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="dark"][data-webera-classic-tags="true"] .s-post-summary--content-title a,
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="dark"][data-webera-classic-tags="true"] .question-hyperlink,
+html.theme-dark[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="auto"][data-webera-classic-tags="true"] .question-hyperlink {
+  color: #6cb6ff !important;
+}
+
+html[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="dark"] .s-post-summary__watched,
+html.theme-dark[data-webera-site="stackoverflow"][data-webera-era][data-webera-theme="auto"] .s-post-summary__watched {
+  background: #2d2a1b !important;
+}

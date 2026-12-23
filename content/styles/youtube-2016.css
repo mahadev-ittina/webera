@@ -1,0 +1,138 @@
+/*
+ * WebEra — YouTube 2016 Classic (Early Material / Pre-Pill) Era (v0.2.0)
+ * Clean Roboto typography (strips post-2021 YouTube Sans), full-width layout
+ * with circular avatars, sharp rectangular thumbnails, and flat hairlines.
+ */
+
+/* -------------------------------------------------------------------------- */
+/* Era Fonts — Clean 2016 Roboto                                              */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-era="2016"] {
+  --yt-sans-font: Roboto, Arial, sans-serif !important;
+  --yt-font-family: Roboto, Arial, sans-serif !important;
+  --ytd-font-family: Roboto, Arial, sans-serif !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2016"] body,
+html[data-webera-site="youtube"][data-webera-era="2016"] ytd-app,
+html[data-webera-site="youtube"][data-webera-era="2016"] h1,
+html[data-webera-site="youtube"][data-webera-era="2016"] h2,
+html[data-webera-site="youtube"][data-webera-era="2016"] h3,
+html[data-webera-site="youtube"][data-webera-era="2016"] #video-title,
+html[data-webera-site="youtube"][data-webera-era="2016"] .yt-lockup-metadata-view-model__title,
+html[data-webera-site="youtube"][data-webera-era="2016"] .yt-lockup-metadata-view-model-wiz__title {
+  font-family: Roboto, Arial, sans-serif !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2016"] ytd-watch-metadata #title h1 {
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* LIGHT PALETTE                                                              */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-era="2016"][data-webera-theme="light"],
+html[dark][data-webera-site="youtube"][data-webera-era="2016"][data-webera-theme="light"],
+html[data-webera-site="youtube"][data-webera-era="2016"][data-webera-theme="light"] ytd-app,
+html[dark][data-webera-site="youtube"][data-webera-era="2016"][data-webera-theme="light"] ytd-app,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2016"][data-webera-theme="auto"],
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2016"][data-webera-theme="auto"] ytd-app {
+  color-scheme: light !important;
+  --yt-spec-base-background: #f9f9f9 !important;
+  --yt-spec-raised-background: #ffffff !important;
+  --yt-spec-menu-background: #ffffff !important;
+  --yt-spec-general-background-a: #f9f9f9 !important;
+  --yt-spec-general-background-b: #f1f1f1 !important;
+  --yt-spec-brand-background-primary: #ffffff !important;
+  --yt-spec-brand-background-secondary: #ffffff !important;
+  --yt-spec-brand-background-solid: #ffffff !important;
+  --yt-spec-text-primary: #0f0f0f !important;
+  --yt-spec-text-secondary: #606060 !important;
+  --yt-spec-outline: #e5e5e5 !important;
+  background-color: #f9f9f9 !important;
+  color: #0f0f0f !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* DARK PALETTE (Classic Pre-Rounded #181818 Dark Theme)                      */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-era="2016"][data-webera-theme="dark"],
+html[data-webera-site="youtube"][data-webera-era="2016"][data-webera-theme="dark"] ytd-app,
+html[dark][data-webera-site="youtube"][data-webera-era="2016"][data-webera-theme="auto"],
+html[dark][data-webera-site="youtube"][data-webera-era="2016"][data-webera-theme="auto"] ytd-app {
+  color-scheme: dark !important;
+  --yt-spec-base-background: #181818 !important;
+  --yt-spec-raised-background: #202020 !important;
+  --yt-spec-menu-background: #212121 !important;
+  --yt-spec-general-background-a: #181818 !important;
+  --yt-spec-general-background-b: #202020 !important;
+  --yt-spec-brand-background-primary: #202020 !important;
+  --yt-spec-brand-background-secondary: #202020 !important;
+  --yt-spec-brand-background-solid: #202020 !important;
+  --yt-spec-text-primary: #f1f1f1 !important;
+  --yt-spec-text-secondary: #aaaaaa !important;
+  --yt-spec-outline: #323232 !important;
+  background-color: #181818 !important;
+  color: #f1f1f1 !important;
+}
+
+/* Crisp hairline header and sidebar dividers */
+html[data-webera-site="youtube"][data-webera-era="2016"] ytd-masthead {
+  border-bottom: 1px solid rgba(128, 128, 128, 0.22) !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2016"] #guide-content,
+html[data-webera-site="youtube"][data-webera-era="2016"] ytd-mini-guide-renderer {
+  border-right: 1px solid rgba(128, 128, 128, 0.18) !important;
+}
+
+/* Replace rounded modern description box with clean pre-pill bottom hairline */
+html[data-webera-site="youtube"][data-webera-era="2016"] ytd-watch-metadata #description {
+  background: transparent !important;
+  border-top: 1px solid rgba(128, 128, 128, 0.25) !important;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25) !important;
+  padding: 12px 0 !important;
+}
+
+/* Clean flat category chips */
+html[data-webera-site="youtube"][data-webera-era="2016"] yt-chip-cloud-chip-renderer #chip-container {
+  border: 1px solid rgba(128, 128, 128, 0.28) !important;
+}
+
+/* Flat subtle action buttons instead of rounded modern pills */
+html[data-webera-site="youtube"][data-webera-era="2016"] ytd-watch-metadata #actions button.yt-spec-button-shape-next--tonal,
+html[data-webera-site="youtube"][data-webera-era="2016"] ytd-menu-renderer button.yt-spec-button-shape-next--tonal {
+  background: transparent !important;
+  border: 1px solid rgba(128, 128, 128, 0.25) !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2016"] ytd-watch-metadata #actions button.yt-spec-button-shape-next--tonal:hover,
+html[data-webera-site="youtube"][data-webera-era="2016"] ytd-menu-renderer button.yt-spec-button-shape-next--tonal:hover {
+  background: rgba(128, 128, 128, 0.12) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Authentic 2016 Sleek Classic Video Player Skin                             */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-era="2016"][data-webera-classic-player="true"] #movie_player {
+  border-radius: 0 !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2016"][data-webera-classic-player="true"] .html5-video-player .ytp-chrome-bottom {
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  padding: 0 12px !important;
+  box-sizing: border-box !important;
+  background: rgba(0, 0, 0, 0.72) !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2016"][data-webera-classic-player="true"] .ytp-play-progress,
+html[data-webera-site="youtube"][data-webera-era="2016"][data-webera-classic-player="true"] .ytp-scrubber-button {
+  background: #ff0000 !important;
+  background-image: none !important;
+  border-color: #ff0000 !important;
+}

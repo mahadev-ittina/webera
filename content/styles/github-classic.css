@@ -1,0 +1,170 @@
+/*
+ * WebEra — GitHub Classic (2008 & 2013) Era Stylesheet (v1.0.0)
+ * Strictly scoped to html[data-webera-site="github"][data-webera-era].
+ * Archive notes: 2008 GitHub used Helvetica/freesans + Monaco/Courier monospace,
+ * signature #4183C4 links, #E6F1F6 commit bar, green gradient primary buttons, centered 1012px layout.
+ */
+
+/* Era Fonts — Exact 2008 GitHub font stacks */
+html[data-webera-site="github"][data-webera-era][data-webera-classic-fonts="true"],
+html[data-webera-site="github"][data-webera-era][data-webera-classic-fonts="true"] body {
+  font-family: Helvetica, Arial, freesans, clean, sans-serif !important;
+}
+
+html[data-webera-site="github"][data-webera-era][data-webera-classic-fonts="true"] pre,
+html[data-webera-site="github"][data-webera-era][data-webera-classic-fonts="true"] code,
+html[data-webera-site="github"][data-webera-era][data-webera-classic-fonts="true"] .blob-code,
+html[data-webera-site="github"][data-webera-era][data-webera-classic-fonts="true"] .react-code-text {
+  font-family: Monaco, "Courier New", Courier, monospace !important;
+}
+
+/* Classic centered 1012px repository width (2008 era) */
+html[data-webera-site="github"][data-webera-era="2008"] .container-xl,
+html[data-webera-site="github"][data-webera-era="2008"] .container-lg {
+  max-width: 1012px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Sharp Corners */
+html[data-webera-site="github"][data-webera-era="2008"][data-webera-sharp-corners="true"] {
+  --webera-gh-radius: 0px;
+}
+
+html[data-webera-site="github"][data-webera-era="2013"][data-webera-sharp-corners="true"] {
+  --webera-gh-radius: 2px;
+}
+
+html[data-webera-site="github"][data-webera-era][data-webera-sharp-corners="true"] .Box,
+html[data-webera-site="github"][data-webera-era][data-webera-sharp-corners="true"] .btn,
+html[data-webera-site="github"][data-webera-era][data-webera-sharp-corners="true"] button,
+html[data-webera-site="github"][data-webera-era][data-webera-sharp-corners="true"] input,
+html[data-webera-site="github"][data-webera-era][data-webera-sharp-corners="true"] .Label,
+html[data-webera-site="github"][data-webera-era][data-webera-sharp-corners="true"] [class*="rounded"],
+html[data-webera-site="github"][data-webera-era][data-webera-sharp-corners="true"] .avatar {
+  border-radius: var(--webera-gh-radius, 0px) !important;
+}
+
+/* Hide Post-Era AI / Copilot / Promo Clutter */
+html[data-webera-site="github"][data-webera-era][data-webera-hide-clutter="true"] [data-testid="copilot-header-button"],
+html[data-webera-site="github"][data-webera-era][data-webera-hide-clutter="true"] [data-hotkey="c"],
+html[data-webera-site="github"][data-webera-era][data-webera-hide-clutter="true"] .copilotPreview__container,
+html[data-webera-site="github"][data-webera-era][data-webera-hide-clutter="true"] .js-notice,
+html[data-webera-site="github"][data-webera-era][data-webera-hide-clutter="true"] [aria-label*="Copilot" i] {
+  display: none !important;
+}
+
+/* Underline classic links on hover */
+html[data-webera-site="github"][data-webera-era][data-webera-classic-links="true"] a:hover {
+  text-decoration: underline !important;
+}
+
+/* Classic green gradient primary buttons */
+html[data-webera-site="github"][data-webera-era="2008"] .btn-primary,
+html[data-webera-site="github"][data-webera-era="2008"] [data-variant="primary"] {
+  background: linear-gradient(to bottom, #8add6d 0%, #60b044 100%) !important;
+  border: 1px solid #5ca941 !important;
+  color: #ffffff !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* LIGHT PALETTE (2008 & 2013)                                                */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="github"][data-webera-era][data-webera-theme="light"],
+html[data-webera-site="github"][data-webera-era][data-webera-theme="light"] body,
+html[data-color-mode="light"][data-webera-site="github"][data-webera-era][data-webera-theme="auto"],
+html[data-color-mode="light"][data-webera-site="github"][data-webera-era][data-webera-theme="auto"] body {
+  color-scheme: light !important;
+  background: #ffffff !important;
+  color: #333333 !important;
+  --bgColor-default: #ffffff !important;
+  --bgColor-muted: #f5f5f5 !important;
+  --fgColor-default: #333333 !important;
+  --fgColor-accent: #4183c4 !important;
+  --borderColor-default: #d8d8d8 !important;
+}
+
+html[data-webera-site="github"][data-webera-era][data-webera-theme="light"] header.AppHeader,
+html[data-webera-site="github"][data-webera-era][data-webera-theme="light"] .Header,
+html[data-color-mode="light"][data-webera-site="github"][data-webera-era][data-webera-theme="auto"] header.AppHeader,
+html[data-color-mode="light"][data-webera-site="github"][data-webera-era][data-webera-theme="auto"] .Header {
+  background: linear-gradient(to bottom, #fafafa 0%, #eaeaea 100%) !important;
+  border-bottom: 1px solid #cacaca !important;
+  color: #333333 !important;
+}
+
+html[data-webera-site="github"][data-webera-era][data-webera-theme="light"][data-webera-classic-links="true"] a,
+html[data-color-mode="light"][data-webera-site="github"][data-webera-era][data-webera-theme="auto"][data-webera-classic-links="true"] a {
+  color: #4183c4 !important;
+}
+
+html[data-webera-site="github"][data-webera-era][data-webera-theme="light"] .Box,
+html[data-webera-site="github"][data-webera-era][data-webera-theme="light"] .react-directory-table,
+html[data-color-mode="light"][data-webera-site="github"][data-webera-era][data-webera-theme="auto"] .Box {
+  border: 1px solid #d8d8d8 !important;
+  background: #ffffff !important;
+}
+
+/* Signature #E6F1F6 classic commit header bar & subtle row hover */
+html[data-webera-site="github"][data-webera-era="2008"][data-webera-theme="light"] .Box-header,
+html[data-webera-site="github"][data-webera-era="2008"][data-webera-theme="light"] .react-directory-commit-message,
+html[data-color-mode="light"][data-webera-site="github"][data-webera-era="2008"][data-webera-theme="auto"] .Box-header {
+  background: #e6f1f6 !important;
+  border-bottom: 1px solid #c5d5dd !important;
+}
+
+html[data-webera-site="github"][data-webera-era="2008"][data-webera-theme="light"] .Box-row:hover,
+html[data-webera-site="github"][data-webera-era="2008"][data-webera-theme="light"] .react-directory-row:hover,
+html[data-color-mode="light"][data-webera-site="github"][data-webera-era="2008"][data-webera-theme="auto"] .Box-row:hover {
+  background: #eaf2f5 !important;
+}
+
+/* 2008 glossy silver buttons */
+html[data-webera-site="github"][data-webera-era="2008"][data-webera-theme="light"] .btn:not(.btn-primary),
+html[data-color-mode="light"][data-webera-site="github"][data-webera-era="2008"][data-webera-theme="auto"] .btn:not(.btn-primary) {
+  background: linear-gradient(to bottom, #ffffff 0%, #dcdcdc 100%) !important;
+  border: 1px solid #bbbbbb !important;
+  color: #222222 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* DARK PALETTE                                                               */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="github"][data-webera-era][data-webera-theme="dark"],
+html[data-webera-site="github"][data-webera-era][data-webera-theme="dark"] body,
+html[data-color-mode="dark"][data-webera-site="github"][data-webera-era][data-webera-theme="auto"],
+html[data-color-mode="dark"][data-webera-site="github"][data-webera-era][data-webera-theme="auto"] body {
+  color-scheme: dark !important;
+  background: #14181d !important;
+  color: #e6edf3 !important;
+  --bgColor-default: #14181d !important;
+  --bgColor-muted: #1f242a !important;
+  --fgColor-default: #e6edf3 !important;
+  --fgColor-accent: #6cb6ff !important;
+  --borderColor-default: #363d46 !important;
+}
+
+html[data-webera-site="github"][data-webera-era][data-webera-theme="dark"] header.AppHeader,
+html[data-webera-site="github"][data-webera-era][data-webera-theme="dark"] .Header,
+html[data-color-mode="dark"][data-webera-site="github"][data-webera-era][data-webera-theme="auto"] header.AppHeader {
+  background: linear-gradient(to bottom, #262c34 0%, #1a1f24 100%) !important;
+  border-bottom: 1px solid #363d46 !important;
+}
+
+html[data-webera-site="github"][data-webera-era][data-webera-theme="dark"][data-webera-classic-links="true"] a,
+html[data-color-mode="dark"][data-webera-site="github"][data-webera-era][data-webera-theme="auto"][data-webera-classic-links="true"] a {
+  color: #6cb6ff !important;
+}
+
+html[data-webera-site="github"][data-webera-era="2008"][data-webera-theme="dark"] .Box-header,
+html[data-color-mode="dark"][data-webera-site="github"][data-webera-era="2008"][data-webera-theme="auto"] .Box-header {
+  background: #1c2d3d !important;
+  border-bottom: 1px solid #2e475e !important;
+}
+
+html[data-webera-site="github"][data-webera-era="2008"][data-webera-theme="dark"] .Box-row:hover,
+html[data-webera-site="github"][data-webera-era="2008"][data-webera-theme="dark"] .react-directory-row:hover,
+html[data-color-mode="dark"][data-webera-site="github"][data-webera-era="2008"][data-webera-theme="auto"] .Box-row:hover {
+  background: #1f2d3a !important;
+}

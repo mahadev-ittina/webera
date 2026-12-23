@@ -1,0 +1,202 @@
+/*
+ * WebEra — Reddit Base Modular Switches (v1.0.0)
+ * Strictly scoped to html[data-webera-site="reddit"][data-webera-era].
+ * Supports BOTH modern www.reddit.com (Shreddit) and old.reddit.com.
+ */
+
+/* -------------------------------------------------------------------------- */
+/* Classic Lowercase Sub-Header Sort Bar (www.reddit.com)                     */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="reddit"][data-webera-era] #webera-reddit-tabbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 6px 12px 0;
+  margin: 0 0 6px;
+  font-family: Verdana, Arial, Helvetica, sans-serif !important;
+  font-size: 12px;
+  font-weight: 700;
+  border-bottom: 1px solid #5f99cf;
+  background: #cee3f8;
+}
+
+html[data-webera-site="reddit"][data-webera-era] #webera-reddit-tabbar .webera-reddit-tab {
+  display: inline-block;
+  padding: 3px 9px;
+  color: #336699;
+  background: #eff7ff;
+  border: 1px solid #acd4ed;
+  border-bottom: none;
+  border-radius: 0 !important;
+  text-decoration: none;
+  text-transform: lowercase;
+}
+
+html[data-webera-site="reddit"][data-webera-era] #webera-reddit-tabbar .webera-reddit-tab:hover {
+  text-decoration: underline;
+  background: #ffffff;
+}
+
+html[data-webera-site="reddit"][data-webera-era] #webera-reddit-tabbar .webera-reddit-tab.is-active {
+  color: #ff4500;
+  background: #ffffff;
+  border-color: #5f99cf;
+  margin-bottom: -1px;
+  padding-bottom: 4px;
+}
+
+html[data-webera-site="reddit"][data-webera-era][data-webera-theme="dark"] #webera-reddit-tabbar,
+html.theme-dark[data-webera-site="reddit"][data-webera-era][data-webera-theme="auto"] #webera-reddit-tabbar {
+  background: #222b35;
+  border-bottom-color: #3d5670;
+}
+
+html[data-webera-site="reddit"][data-webera-era][data-webera-theme="dark"] #webera-reddit-tabbar .webera-reddit-tab,
+html.theme-dark[data-webera-site="reddit"][data-webera-era][data-webera-theme="auto"] #webera-reddit-tabbar .webera-reddit-tab {
+  color: #82b1ff;
+  background: #1b222a;
+  border-color: #3d5670;
+}
+
+html[data-webera-site="reddit"][data-webera-era][data-webera-theme="dark"] #webera-reddit-tabbar .webera-reddit-tab.is-active,
+html.theme-dark[data-webera-site="reddit"][data-webera-era][data-webera-theme="auto"] #webera-reddit-tabbar .webera-reddit-tab.is-active {
+  color: #ff6b35;
+  background: #1a1a1b;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Hide Modern Left Sidebar (Uses full width with right sidebar intact)       */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-left-sidebar="true"] #left-sidebar-container,
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-left-sidebar="true"] left-nav-container,
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-left-sidebar="true"] reddit-sidebar-nav,
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-left-sidebar="true"] flex-left-nav-container,
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-left-sidebar="true"] [left-sidebar-container] {
+  display: none !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-left-sidebar="true"] .subgrid-container,
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-left-sidebar="true"] .main-container,
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-left-sidebar="true"] #main-content {
+  max-width: 100% !important;
+  margin-left: 0 !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-left-sidebar="true"] shreddit-app {
+  --grid-left-sidebar-width: 0px !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Sharp Corners — Aggressively eliminate Tailwind rounded-* & Shreddit pills */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-sharp-corners="true"] {
+  --webera-reddit-radius: 0px;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2013"][data-webera-sharp-corners="true"] {
+  --webera-reddit-radius: 2px;
+}
+
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] shreddit-post,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] shreddit-post *,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] article,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] article *,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] [class*="rounded"],
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] shreddit-blurred-container,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] figure,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] img,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] video,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] faceplate-img,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] button,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] a.button,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] input,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] #right-sidebar-container,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] #right-sidebar-container *,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] reddit-search-large,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] search-dynamic-id-cache-controller,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] shreddit-join-button,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] .thing,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] .side,
+html[data-webera-site="reddit"][data-webera-era][data-webera-sharp-corners="true"] .morelink {
+  border-radius: var(--webera-reddit-radius, 0px) !important;
+  box-shadow: none !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Compact Classic Post Density (shrinking giant feed media into thumbnails)  */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="reddit"][data-webera-era][data-webera-compact-posts="true"] shreddit-post {
+  padding: 5px 8px !important;
+  margin: 0 !important;
+  gap: 4px !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era][data-webera-compact-posts="true"] shreddit-post [slot="credit-bar"] {
+  font-size: 11px !important;
+  line-height: 1.25 !important;
+  margin-bottom: 2px !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era][data-webera-compact-posts="true"] shreddit-post a[slot="title"],
+html[data-webera-site="reddit"][data-webera-era][data-webera-compact-posts="true"] shreddit-post [id^="post-title-"] {
+  font-size: 13.5px !important;
+  line-height: 1.3 !important;
+  margin: 0 !important;
+}
+
+/* Constrain oversized feed media previews to classic thumbnail boxes (keep detail view full-size!) */
+html[data-webera-site="reddit"][data-webera-era][data-webera-compact-posts="true"] shreddit-feed shreddit-post:not([view-context="CommentsPage"]) [slot="post-media-container"],
+html[data-webera-site="reddit"][data-webera-era][data-webera-compact-posts="true"] shreddit-feed shreddit-post:not([view-context="CommentsPage"]) shreddit-aspect-ratio,
+html[data-webera-site="reddit"][data-webera-era][data-webera-compact-posts="true"] shreddit-feed shreddit-post:not([view-context="CommentsPage"]) gallery-carousel,
+html[data-webera-site="reddit"][data-webera-era][data-webera-compact-posts="true"] shreddit-feed shreddit-post:not([view-context="CommentsPage"]) shreddit-player,
+html[data-webera-site="reddit"][data-webera-era][data-webera-compact-posts="true"] shreddit-feed shreddit-post:not([view-context="CommentsPage"]) shreddit-blurred-container,
+html[data-webera-site="reddit"][data-webera-era][data-webera-compact-posts="true"] shreddit-feed shreddit-post:not([view-context="CommentsPage"]) faceplate-img {
+  max-width: 140px !important;
+  max-height: 96px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(128, 128, 128, 0.35) !important;
+  object-fit: cover !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era][data-webera-compact-posts="true"] shreddit-feed shreddit-post:not([view-context="CommentsPage"]) [slot="text-body"] {
+  max-height: 54px !important;
+  overflow: hidden !important;
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era][data-webera-compact-posts="true"] .thing.link {
+  padding: 4px 6px !important;
+  margin-bottom: 4px !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era][data-webera-compact-posts="true"] shreddit-feed hr {
+  display: none !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Hide Modern Reddit Clutter                                                 */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-clutter="true"] shreddit-ad-post,
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-clutter="true"] shreddit-comments-page-ad,
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-clutter="true"] community-highlight-carousel,
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-clutter="true"] shreddit-async-loader[bundlename="feed_carousel"],
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-clutter="true"] [data-testid="frontpage-sidebar-recent-posts"],
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-clutter="true"] recent-posts,
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-clutter="true"] reddit-chat-header-button,
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-clutter="true"] faceplate-tracker[noun="chat"],
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-clutter="true"] faceplate-tracker[noun="advertise"],
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-clutter="true"] faceplate-tracker[noun="get_app"],
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-clutter="true"] #get-app-button,
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-clutter="true"] shreddit-async-loader[bundlename="reddit_games"],
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-clutter="true"] .promotedlink,
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-clutter="true"] .premium-banner-outer,
+html[data-webera-site="reddit"][data-webera-era][data-webera-hide-clutter="true"] award-button {
+  display: none !important;
+}
+
+/* 2008 classic feed had no circular subreddit icons inside post credit bars */
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-hide-clutter="true"] shreddit-post [slot="credit-bar"] faceplate-img,
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-hide-clutter="true"] shreddit-post [slot="credit-bar"] rpl-avatar {
+  display: none !important;
+}

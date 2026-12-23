@@ -1,0 +1,229 @@
+/*
+ * WebEra — Reddit 2008 Classic Era (v0.3.0)
+ * Verdana typography, iconic #CEE3F8 pale-blue header, #0000FF blue / #551A8B visited links,
+ * flat white rows with crisp dividers, and boxed right sidebar.
+ */
+
+/* Era Fonts — Authentic 2008 Verdana */
+html[data-webera-site="reddit"][data-webera-era="2008"],
+html[data-webera-site="reddit"][data-webera-era="2008"] body,
+html[data-webera-site="reddit"][data-webera-era="2008"] shreddit-app,
+html[data-webera-site="reddit"][data-webera-era="2008"] shreddit-app :not(svg):not(path):not(g):not(use) {
+  font-family: Verdana, Arial, Helvetica, sans-serif !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* LIGHT PALETTE                                                              */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"],
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"] body,
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"] shreddit-app,
+html:not(.theme-dark)[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"],
+html:not(.theme-dark)[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] body,
+html:not(.theme-dark)[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] shreddit-app {
+  color-scheme: light !important;
+  --color-neutral-background: #ffffff !important;
+  --color-neutral-background-strong: #f7fafd !important;
+  --color-neutral-background-hover: #f0f4f8 !important;
+  --color-neutral-content: #111111 !important;
+  --color-neutral-content-strong: #000000 !important;
+  --color-neutral-content-weak: #555555 !important;
+  --color-neutral-border-weak: #e6e6e6 !important;
+  --color-neutral-border: #cccccc !important;
+  background: #ffffff !important;
+  color: #111111 !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"] reddit-header-large,
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"] reddit-header-large header,
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"] #header,
+html:not(.theme-dark)[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] reddit-header-large,
+html:not(.theme-dark)[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] reddit-header-large header,
+html:not(.theme-dark)[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] #header {
+  background: #cee3f8 !important;
+  border-bottom: 1px solid #5f99cf !important;
+}
+
+/* old.reddit.com 2008 Light parity */
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"] #sr-header-area,
+html:not(.theme-dark)[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] #sr-header-area {
+  background: #f0f0f0 !important;
+  border-bottom: 1px solid #808080 !important;
+  color: #111111 !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"] .tabmenu li a,
+html:not(.theme-dark)[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] .tabmenu li a {
+  background: #eff7ff !important;
+  color: #336699 !important;
+  border: 1px solid #acd4ed !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"] .tabmenu li.selected a,
+html:not(.theme-dark)[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] .tabmenu li.selected a {
+  background: #ffffff !important;
+  color: #ff4500 !important;
+  border-color: #5f99cf !important;
+  border-bottom-color: #ffffff !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"] .tagline,
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"] .flat-list li a,
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"] .link .rank {
+  color: #666666 !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"] shreddit-post,
+html:not(.theme-dark)[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] shreddit-post {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e6e6e6 !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"] .thing.link,
+html:not(.theme-dark)[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] .thing.link {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e6e6e6 !important;
+}
+
+/* Classic #0000FF blue / #551A8B visited purple links */
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"][data-webera-classic-links="true"] shreddit-post a[slot="title"],
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"][data-webera-classic-links="true"] shreddit-post [id^="post-title-"],
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"][data-webera-classic-links="true"] .thing a.title,
+html:not(.theme-dark)[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"][data-webera-classic-links="true"] shreddit-post a[slot="title"],
+html:not(.theme-dark)[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"][data-webera-classic-links="true"] shreddit-post [id^="post-title-"],
+html:not(.theme-dark)[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"][data-webera-classic-links="true"] .thing a.title {
+  color: #0000ff !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.3 !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"][data-webera-classic-links="true"] shreddit-post a[slot="title"]:visited,
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"][data-webera-classic-links="true"] .thing a.title:visited,
+html:not(.theme-dark)[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"][data-webera-classic-links="true"] shreddit-post a[slot="title"]:visited,
+html:not(.theme-dark)[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"][data-webera-classic-links="true"] .thing a.title:visited {
+  color: #551a8b !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"] #right-sidebar-container,
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="light"] .side,
+html:not(.theme-dark)[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] #right-sidebar-container,
+html:not(.theme-dark)[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] .side {
+  background: #f7fafd !important;
+  border: 1px solid #5f99cf !important;
+  padding: 8px !important;
+  font-size: 12px !important;
+}
+
+/* Classic #FF4500 orangered upvote & #9494FF periwinkle downvote accents */
+html[data-webera-site="reddit"][data-webera-era="2008"] .arrow.upmod,
+html[data-webera-site="reddit"][data-webera-era="2008"] .link .score.likes {
+  color: #ff4500 !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2008"] .arrow.downmod,
+html[data-webera-site="reddit"][data-webera-era="2008"] .link .score.dislikes {
+  color: #9494ff !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* DARK PALETTE (Classic RES Night Mode)                                      */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"],
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"] body,
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"] shreddit-app,
+html.theme-dark[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"],
+html.theme-dark[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] body,
+html.theme-dark[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] shreddit-app {
+  color-scheme: dark !important;
+  --color-neutral-background: #1a1a1b !important;
+  --color-neutral-background-strong: #202022 !important;
+  --color-neutral-background-hover: #272729 !important;
+  --color-neutral-content: #e4e4e4 !important;
+  --color-neutral-content-strong: #ffffff !important;
+  --color-neutral-content-weak: #a8a8a8 !important;
+  --color-neutral-border-weak: #323236 !important;
+  --color-neutral-border: #38383c !important;
+  background: #1a1a1b !important;
+  color: #e4e4e4 !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"] reddit-header-large,
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"] reddit-header-large header,
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"] #header,
+html.theme-dark[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] reddit-header-large,
+html.theme-dark[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] reddit-header-large header,
+html.theme-dark[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] #header {
+  background: #222b35 !important;
+  border-bottom: 1px solid #3d5670 !important;
+}
+
+/* old.reddit.com 2008 Dark parity */
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"] #sr-header-area,
+html.theme-dark[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] #sr-header-area {
+  background: #14171a !important;
+  border-bottom: 1px solid #323a42 !important;
+  color: #b0b8c0 !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"] .tabmenu li a,
+html.theme-dark[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] .tabmenu li a {
+  background: #1b222a !important;
+  color: #82b1ff !important;
+  border: 1px solid #3d5670 !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"] .tabmenu li.selected a,
+html.theme-dark[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] .tabmenu li.selected a {
+  background: #1a1a1b !important;
+  color: #ff6b35 !important;
+  border-color: #3d5670 !important;
+  border-bottom-color: #1a1a1b !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"] .tagline,
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"] .flat-list li a,
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"] .link .rank {
+  color: #a0a0a0 !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"] .comment,
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"] .md {
+  color: #e4e4e4 !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"] shreddit-post,
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"] .thing.link,
+html.theme-dark[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] shreddit-post,
+html.theme-dark[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] .thing.link {
+  background: #1a1a1b !important;
+  border-bottom: 1px solid #323236 !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"][data-webera-classic-links="true"] shreddit-post a[slot="title"],
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"][data-webera-classic-links="true"] shreddit-post [id^="post-title-"],
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"][data-webera-classic-links="true"] .thing a.title,
+html.theme-dark[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"][data-webera-classic-links="true"] shreddit-post a[slot="title"],
+html.theme-dark[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"][data-webera-classic-links="true"] shreddit-post [id^="post-title-"],
+html.theme-dark[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"][data-webera-classic-links="true"] .thing a.title {
+  color: #82b1ff !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"][data-webera-classic-links="true"] shreddit-post a[slot="title"]:visited,
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"][data-webera-classic-links="true"] .thing a.title:visited,
+html.theme-dark[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"][data-webera-classic-links="true"] shreddit-post a[slot="title"]:visited,
+html.theme-dark[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"][data-webera-classic-links="true"] .thing a.title:visited {
+  color: #b085f5 !important;
+}
+
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"] #right-sidebar-container,
+html[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="dark"] .side,
+html.theme-dark[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] #right-sidebar-container,
+html.theme-dark[data-webera-site="reddit"][data-webera-era="2008"][data-webera-theme="auto"] .side {
+  background: #202022 !important;
+  border: 1px solid #38383c !important;
+  padding: 8px !important;
+  font-size: 12px !important;
+}

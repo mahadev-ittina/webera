@@ -1,0 +1,128 @@
+/*
+ * WebEra — Ars Technica Classic (1998–2008) Era Stylesheet (v1.0.0)
+ * Strictly scoped to html[data-webera-site="arstechnica"][data-webera-era].
+ * Archive notes: industrial grays, crisp white 1020px column, dark charcoal header,
+ * and signature Ars orange/rust (#FF4E00 / #C43E00) accents.
+ */
+
+/* Era Fonts — Classic Georgia Editorial Headlines + Helvetica Body */
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-classic-fonts="true"],
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-classic-fonts="true"] body {
+  font-family: Helvetica, Arial, sans-serif !important;
+}
+
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-classic-fonts="true"] h1,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-classic-fonts="true"] h2,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-classic-fonts="true"] h3,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-classic-fonts="true"] article h2 a {
+  font-family: Georgia, "Times New Roman", serif !important;
+}
+
+/* Sharp Corners */
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-sharp-corners="true"] article,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-sharp-corners="true"] img,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-sharp-corners="true"] button,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-sharp-corners="true"] input,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-sharp-corners="true"] [class*="rounded"] {
+  border-radius: 0 !important;
+}
+
+/* Compact Centered Reading Layout */
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-compact-layout="true"] main {
+  max-width: 1020px !important;
+  margin: 0 auto !important;
+  padding: 12px 16px !important;
+  box-sizing: border-box !important;
+}
+
+/* Authentic 2008 dark charcoal Ars header with #FF4E00 orange bottom bar */
+html[data-webera-site="arstechnica"][data-webera-era] header {
+  background: linear-gradient(to bottom, #3a3a3a 0%, #242424 100%) !important;
+  color: #ffffff !important;
+  border-bottom: 3px solid #ff4e00 !important;
+}
+
+html[data-webera-site="arstechnica"][data-webera-era] header a {
+  color: #f0f0f0 !important;
+}
+
+html[data-webera-site="arstechnica"][data-webera-era] header a:hover {
+  color: #ff6a26 !important;
+}
+
+/* Hide Modern Newsletter / Ad / Floating Video Clutter */
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-hide-clutter="true"] .ars-ad,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-hide-clutter="true"] [id*="google_ads"],
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-hide-clutter="true"] .newsletter-signup,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-hide-clutter="true"] [class*="newsletter"],
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-hide-clutter="true"] [class*="subscribe-banner"] {
+  display: none !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* LIGHT PALETTE                                                              */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="light"],
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="light"] body,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="auto"],
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="auto"] body {
+  color-scheme: light !important;
+  background: #e6e6e6 !important;
+  color: #1f1f1f !important;
+}
+
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="light"] main,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="auto"] main {
+  background: #ffffff !important;
+  border-left: 1px solid #c8c8c8 !important;
+  border-right: 1px solid #c8c8c8 !important;
+}
+
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="light"] main a,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="auto"] main a {
+  color: #c43e00 !important;
+}
+
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="light"] h2 a,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="light"] h3 a,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="auto"] h2 a {
+  color: #1a1a1a !important;
+}
+
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="light"] h2 a:hover,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="auto"] h2 a:hover {
+  color: #ff4e00 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* DARK PALETTE (Classic Ars Dark)                                            */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="dark"],
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="dark"] body {
+  color-scheme: dark !important;
+  background: #141414 !important;
+  color: #e6e6e6 !important;
+}
+
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="dark"] main {
+  background: #1d1d1d !important;
+  border-left: 1px solid #333333 !important;
+  border-right: 1px solid #333333 !important;
+  color: #e6e6e6 !important;
+}
+
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="dark"] h1,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="dark"] h2,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="dark"] h2 a,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="dark"] h3 a,
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="dark"] p {
+  color: #e6e6e6 !important;
+}
+
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="dark"] main a:not(h2 a):not(h3 a) {
+  color: #ff7e47 !important;
+}
+
+html[data-webera-site="arstechnica"][data-webera-era][data-webera-theme="dark"] h2 a:hover {
+  color: #ff6a26 !important;
+}

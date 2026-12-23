@@ -1,0 +1,464 @@
+/*
+ * WebEra — YouTube Base Modular Switches (v0.2.0)
+ * Strictly scoped to html[data-webera-site="youtube"] attributes so stock YouTube
+ * stays completely untouched when WebEra is disabled or set to Modern.
+ */
+
+/* -------------------------------------------------------------------------- */
+/* Fail-Safe Classic Wordmark (Hides YouTube "Premium" badge after mounting)  */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-era][data-webera-classic-logo="true"] ytd-topbar-logo-renderer #logo-icon,
+html[data-webera-site="youtube"][data-webera-era][data-webera-classic-logo="true"] ytd-topbar-logo-renderer ytd-logo,
+html[data-webera-site="youtube"][data-webera-era][data-webera-classic-logo="true"] ytd-topbar-logo-renderer #country-code {
+  display: none !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era] #webera-classic-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 2px;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+}
+
+html[data-webera-site="youtube"][data-webera-era] #webera-classic-wordmark .webera-word-you {
+  color: #222222;
+}
+
+html[data-webera-site="youtube"][data-webera-era] #webera-classic-wordmark .webera-word-tube {
+  display: inline-block;
+  padding: 2px 5px;
+  border-radius: 4px;
+  color: #ffffff;
+  background: #cc181e;
+  letter-spacing: -0.02em;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] #webera-classic-wordmark .webera-word-tube {
+  border-radius: 5px;
+  background: linear-gradient(to bottom, #e62117 0%, #c01511 55%, #a10f0c 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 1px rgba(0, 0, 0, 0.18);
+}
+
+html[data-webera-site="youtube"][data-webera-era][data-webera-theme="dark"] #webera-classic-wordmark .webera-word-you,
+html[dark][data-webera-site="youtube"][data-webera-era][data-webera-theme="auto"] #webera-classic-wordmark .webera-word-you {
+  color: #f1f1f1;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Classic Tagline Badge ("Broadcast Yourself")                               */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-era] #webera-yt-tagline {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: #555555;
+  background: #f1f1f1;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+  white-space: nowrap;
+  vertical-align: middle;
+  pointer-events: none;
+  user-select: none;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] #webera-yt-tagline {
+  margin-left: 4px;
+  padding: 0 2px;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #444444;
+  background: transparent;
+  border: none;
+}
+
+html[data-webera-site="youtube"][data-webera-era][data-webera-theme="dark"] #webera-yt-tagline,
+html[dark][data-webera-site="youtube"][data-webera-era][data-webera-theme="auto"] #webera-yt-tagline {
+  color: #d4d4d4;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] #webera-yt-tagline,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] #webera-yt-tagline {
+  background: transparent;
+  border: none;
+  color: #b8b8b8;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Restored Dislike Count & Classic Like/Dislike Ratio Bar                    */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-restore-dislikes="true"] #webera-dislike-count {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  color: inherit;
+  white-space: nowrap;
+}
+
+html[data-webera-site="youtube"][data-webera-restore-dislikes="true"] ytd-watch-metadata segmented-like-dislike-button-view-model,
+html[data-webera-site="youtube"][data-webera-restore-dislikes="true"] ytd-watch-metadata ytd-segmented-like-dislike-button-renderer {
+  position: relative !important;
+  padding-bottom: 5px !important;
+}
+
+html[data-webera-site="youtube"][data-webera-restore-dislikes="true"] #webera-ratio-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #cccccc;
+  overflow: hidden;
+  border-radius: 1px;
+  pointer-events: auto;
+}
+
+html[data-webera-site="youtube"][data-webera-restore-dislikes="true"] #webera-ratio-fill {
+  height: 100%;
+  background: #167ac6;
+  transition: width 0.2s ease;
+}
+
+/* 2009 Classic Green vs Red ratio bar */
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-restore-dislikes="true"] #webera-ratio-bar {
+  background: #cc181e;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-restore-dislikes="true"] #webera-ratio-fill {
+  background: #279321;
+}
+
+/* Dark track for 2013/2016/Modern dark mode */
+html[data-webera-site="youtube"][data-webera-theme="dark"][data-webera-restore-dislikes="true"]:not([data-webera-era="2009"]) #webera-ratio-bar,
+html[dark][data-webera-site="youtube"][data-webera-theme="auto"][data-webera-restore-dislikes="true"]:not([data-webera-era="2009"]) #webera-ratio-bar,
+html[dark][data-webera-site="youtube"]:not([data-webera-era])[data-webera-restore-dislikes="true"] #webera-ratio-bar {
+  background: #444444;
+}
+
+html[data-webera-site="youtube"][data-webera-theme="dark"][data-webera-restore-dislikes="true"]:not([data-webera-era="2009"]) #webera-ratio-fill,
+html[dark][data-webera-site="youtube"][data-webera-theme="auto"][data-webera-restore-dislikes="true"]:not([data-webera-era="2009"]) #webera-ratio-fill {
+  background: #5ea8ff;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Sharp Corners (NEVER alter thumbnail padding or 16:9 aspect-ratio!)        */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] {
+  --webera-radius: 0px;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-sharp-corners="true"],
+html[data-webera-site="youtube"][data-webera-era="2016"][data-webera-sharp-corners="true"] {
+  --webera-radius: 2px;
+}
+
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] ytd-thumbnail,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] ytd-thumbnail a#thumbnail,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] ytd-thumbnail yt-image,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] ytd-thumbnail img,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] ytd-playlist-thumbnail,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] yt-thumbnail-view-model,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] .yt-thumbnail-view-model__image,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] .yt-thumbnail-view-model__image img,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] .ytp-videowall-still-image,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] ytd-watch-flexy #ytd-player,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] ytd-watch-flexy #player-container-inner,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] ytd-watch-flexy #player-container-outer,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] ytd-watch-flexy .html5-video-player,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] ytd-watch-metadata #description,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] ytd-rich-grid-media #content,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] .yt-spec-button-shape-next,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] yt-chip-cloud-chip-renderer,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] #chip-container,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] .ytSearchboxComponentInputBox,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] .ytSearchboxComponentSearchButton,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] ytd-searchbox #container,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] #search-icon-legacy,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] ytd-guide-entry-renderer #endpoint,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] tp-yt-paper-item.ytd-guide-entry-renderer,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper button,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] .yt-core-attributed-string__link {
+  border-radius: var(--webera-radius, 0px) !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] ytd-thumbnail::before,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] a#thumbnail.ytd-thumbnail {
+  border-radius: var(--webera-radius, 0px) !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] ytd-thumbnail-overlay-time-status-renderer,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] .badge-shape-wiz,
+html[data-webera-site="youtube"][data-webera-era][data-webera-sharp-corners="true"] .yt-badge-shape {
+  border-radius: 2px !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Compact Grid Density                                                       */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-era][data-webera-compact-grid="true"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: var(--webera-grid-cols, 5) !important;
+  --ytd-rich-grid-posts-per-row: var(--webera-grid-cols, 5) !important;
+  --ytd-rich-grid-item-margin: 12px !important;
+  --ytd-rich-grid-item-max-width: 320px !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era][data-webera-compact-grid="true"] ytd-rich-item-renderer {
+  margin-bottom: 18px !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era][data-webera-compact-grid="true"] #video-title.ytd-rich-grid-media,
+html[data-webera-site="youtube"][data-webera-era][data-webera-compact-grid="true"] .yt-lockup-metadata-view-model__title,
+html[data-webera-site="youtube"][data-webera-era][data-webera-compact-grid="true"] .yt-lockup-metadata-view-model-wiz__title {
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era][data-webera-compact-grid="true"] ytd-video-meta-block #metadata-line,
+html[data-webera-site="youtube"][data-webera-era][data-webera-compact-grid="true"] .yt-content-metadata-view-model__metadata-text {
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Hide Shorts                                                                */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-shorts="true"] ytd-rich-shelf-renderer[is-shorts],
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-shorts="true"] ytd-reel-shelf-renderer,
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-shorts="true"] grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-shorts="true"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-shorts="true"] ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-shorts="true"] ytd-mini-guide-entry-renderer:has(a[aria-label="Shorts"]),
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-shorts="true"] ytd-video-renderer:has(a[href^="/shorts/"]),
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-shorts="true"] ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-shorts="true"] yt-tab-shape[tab-title="Shorts"] {
+  display: none !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Remove Post-Era Features & Modern Clutter                                  */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] #voice-search-button,
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] ytd-download-button-renderer,
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] ytd-watch-metadata yt-button-view-model:has(button[aria-label*="Clip" i]),
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] ytd-watch-metadata yt-button-view-model:has(button[aria-label*="Thanks" i]),
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] ytd-watch-metadata yt-button-view-model:has(button[aria-label*="Remix" i]),
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] ytd-watch-metadata yt-button-view-model:has(button[aria-label*="Ask" i]),
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] ytd-watch-metadata button[aria-label*="Clip" i],
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] ytd-watch-metadata button[aria-label*="Thanks" i],
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] ytd-watch-metadata button[aria-label*="Remix" i],
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] ytd-watch-metadata button[aria-label*="Ask" i],
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] ytd-merch-shelf-renderer,
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] ytd-ticket-shelf-renderer,
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] ytd-rich-shelf-renderer:has(a[href*="/playables"]),
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] ytd-guide-entry-renderer:has(a[title="Playables"]),
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] ytd-guide-entry-renderer:has(a[title="Podcasts"]),
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] ytd-guide-entry-renderer:has(a[title="Courses"]),
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] ytd-guide-entry-renderer:has(a[title="Shopping"]),
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] ytd-guide-entry-renderer:has(a[title="YouTube Kids"]),
+html[data-webera-site="youtube"][data-webera-era][data-webera-hide-clutter="true"] ytd-guide-entry-renderer:has(a[title="YouTube Music"]) {
+  display: none !important;
+}
+
+/* Pre-2016 eras (2009 & 2013): hide hover auto-previews, top category chips (and collapse blank space!), and homepage avatars */
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] ytd-video-preview,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] #video-preview,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] #mouseover-overlay,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] #hover-overlays,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] ytd-rich-grid-media #avatar-link,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] ytd-rich-grid-media #avatar-container,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] yt-lockup-metadata-view-model .yt-lockup-metadata-view-model__avatar,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] yt-lockup-metadata-view-model yt-decorated-avatar-view-model,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-hide-clutter="true"] ytd-video-preview,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-hide-clutter="true"] #video-preview,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-hide-clutter="true"] #mouseover-overlay,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-hide-clutter="true"] #hover-overlays,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-hide-clutter="true"] ytd-rich-grid-media #avatar-link,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-hide-clutter="true"] ytd-rich-grid-media #avatar-container,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-hide-clutter="true"] yt-lockup-metadata-view-model .yt-lockup-metadata-view-model__avatar,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-hide-clutter="true"] yt-lockup-metadata-view-model yt-decorated-avatar-view-model {
+  display: none !important;
+}
+
+/* Completely remove frosted-glass scroll overlay (prevents white bar on scroll across Home, Watch Later & Liked Videos) */
+html[data-webera-site="youtube"][data-webera-era="2009"] #frosted-glass,
+html[data-webera-site="youtube"][data-webera-era="2009"] #frosted-glass.with-chipbar.ytd-app,
+html[data-webera-site="youtube"][data-webera-era="2009"] #frosted-glass.ytd-app,
+html[data-webera-site="youtube"][data-webera-era="2013"] #frosted-glass,
+html[data-webera-site="youtube"][data-webera-era="2013"] #frosted-glass.with-chipbar.ytd-app,
+html[data-webera-site="youtube"][data-webera-era="2013"] #frosted-glass.ytd-app {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-masthead[frosted-glass-mode] #background.ytd-masthead,
+html[data-webera-site="youtube"][data-webera-era="2013"] ytd-masthead[frosted-glass-mode] #background.ytd-masthead {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Completely remove category tab strip ("chip bar") & playlist chips, collapsing leftover gap */
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] ytd-feed-filter-chip-bar-renderer,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] #chips-wrapper.ytd-feed-filter-chip-bar-renderer,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] #header.ytd-rich-grid-renderer,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] ytd-browse[page-subtype="home"] #header.ytd-rich-grid-renderer,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] ytd-browse[page-subtype="playlist"] yt-chip-cloud-renderer,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] ytd-browse[page-subtype="playlist"] ytd-feed-filter-chip-bar-renderer,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] ytd-browse[page-subtype="playlist"] #chips-wrapper,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] ytd-browse[page-subtype="playlist"] #header.ytd-item-section-renderer:has(yt-chip-cloud-renderer),
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-hide-clutter="true"] ytd-feed-filter-chip-bar-renderer,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-hide-clutter="true"] #chips-wrapper.ytd-feed-filter-chip-bar-renderer,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-hide-clutter="true"] #header.ytd-rich-grid-renderer,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-hide-clutter="true"] ytd-browse[page-subtype="home"] #header.ytd-rich-grid-renderer,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-hide-clutter="true"] ytd-browse[page-subtype="playlist"] yt-chip-cloud-renderer,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-hide-clutter="true"] ytd-browse[page-subtype="playlist"] ytd-feed-filter-chip-bar-renderer,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-hide-clutter="true"] ytd-browse[page-subtype="playlist"] #chips-wrapper,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-hide-clutter="true"] ytd-browse[page-subtype="playlist"] #header.ytd-item-section-renderer:has(yt-chip-cloud-renderer) {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] ytd-rich-grid-renderer,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-hide-clutter="true"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-header-height: 0px !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] #primary.ytd-two-column-browse-results-renderer,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-hide-clutter="true"] #primary.ytd-two-column-browse-results-renderer {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Classic Red Subscribe Button                                               */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-era][data-webera-red-subscribe="true"] ytd-subscribe-button-renderer:not([subscribed]) button.yt-spec-button-shape-next--filled,
+html[data-webera-site="youtube"][data-webera-era][data-webera-red-subscribe="true"] #subscribe-button ytd-subscribe-button-renderer:not([subscribed]) button,
+html[data-webera-site="youtube"][data-webera-era][data-webera-red-subscribe="true"] yt-subscribe-button-view-model button.yt-spec-button-shape-next--filled,
+html[data-webera-site="youtube"][data-webera-era][data-webera-red-subscribe="true"] #subscribe-button-shape button.yt-spec-button-shape-next--filled {
+  background: #cc181e !important;
+  color: #ffffff !important;
+  border: 1px solid #b31217 !important;
+  border-radius: 2px !important;
+  text-transform: uppercase !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  letter-spacing: 0.03em !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era][data-webera-red-subscribe="true"] ytd-subscribe-button-renderer:not([subscribed]) button.yt-spec-button-shape-next--filled:hover,
+html[data-webera-site="youtube"][data-webera-era][data-webera-red-subscribe="true"] yt-subscribe-button-view-model button.yt-spec-button-shape-next--filled:hover,
+html[data-webera-site="youtube"][data-webera-era][data-webera-red-subscribe="true"] #subscribe-button-shape button.yt-spec-button-shape-next--filled:hover {
+  background: #b31217 !important;
+}
+
+/* Distinct muted gray for already-subscribed state */
+html[data-webera-site="youtube"][data-webera-era][data-webera-red-subscribe="true"] ytd-subscribe-button-renderer[subscribed] button,
+html[data-webera-site="youtube"][data-webera-era][data-webera-red-subscribe="true"] #subscribe-button-shape button.yt-spec-button-shape-next--tonal,
+html[data-webera-site="youtube"][data-webera-era][data-webera-red-subscribe="true"] yt-subscribe-button-view-model button.yt-spec-button-shape-next--tonal {
+  background: #e6e6e6 !important;
+  color: #555555 !important;
+  border: 1px solid #cccccc !important;
+  border-radius: 2px !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era][data-webera-theme="dark"][data-webera-red-subscribe="true"] ytd-subscribe-button-renderer[subscribed] button,
+html[data-webera-site="youtube"][data-webera-era][data-webera-theme="dark"][data-webera-red-subscribe="true"] #subscribe-button-shape button.yt-spec-button-shape-next--tonal,
+html[dark][data-webera-site="youtube"][data-webera-era][data-webera-theme="auto"][data-webera-red-subscribe="true"] ytd-subscribe-button-renderer[subscribed] button,
+html[dark][data-webera-site="youtube"][data-webera-era][data-webera-theme="auto"][data-webera-red-subscribe="true"] #subscribe-button-shape button.yt-spec-button-shape-next--tonal {
+  background: #303030 !important;
+  color: #cccccc !important;
+  border-color: #4d4d4d !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Classic Player Base (strips modern floating pills, hides PiP & miniplayer) */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-era][data-webera-classic-player="true"] .ytp-gradient-bottom {
+  display: none !important;
+}
+
+/* Strip modern floating glass pill capsules from player controls */
+html[data-webera-site="youtube"][data-webera-era][data-webera-classic-player="true"] .ytp-left-controls,
+html[data-webera-site="youtube"][data-webera-era][data-webera-classic-player="true"] .ytp-right-controls,
+html[data-webera-site="youtube"][data-webera-era][data-webera-classic-player="true"] .ytp-chrome-controls .ytp-button,
+html[data-webera-site="youtube"][data-webera-era][data-webera-classic-player="true"] .ytp-time-display {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Hide post-era player features (PiP, Miniplayer, Heat-map graph, Info cards) */
+html[data-webera-site="youtube"][data-webera-era][data-webera-classic-player="true"] .ytp-pip-button,
+html[data-webera-site="youtube"][data-webera-era][data-webera-classic-player="true"] .ytp-miniplayer-button,
+html[data-webera-site="youtube"][data-webera-era][data-webera-classic-player="true"] .ytp-heat-map-container,
+html[data-webera-site="youtube"][data-webera-era][data-webera-classic-player="true"] .ytp-cards-button,
+html[data-webera-site="youtube"][data-webera-era][data-webera-classic-player="true"] .ytp-cards-teaser {
+  display: none !important;
+}
+
+/* Pre-2016 eras (2009 & 2013): also hide Autoplay toggle, Cast, and floating end-screen cards */
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"][data-webera-hide-clutter="true"] .ytp-autonav-toggle-button-container,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"][data-webera-hide-clutter="true"] .ytp-autonav-toggle-button,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"][data-webera-hide-clutter="true"] .ytp-remote-button,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"][data-webera-hide-clutter="true"] .ytp-ce-element,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-classic-player="true"][data-webera-hide-clutter="true"] .ytp-autonav-toggle-button-container,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-classic-player="true"][data-webera-hide-clutter="true"] .ytp-autonav-toggle-button,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-classic-player="true"][data-webera-hide-clutter="true"] .ytp-remote-button,
+html[data-webera-site="youtube"][data-webera-era="2013"][data-webera-classic-player="true"][data-webera-hide-clutter="true"] .ytp-ce-element {
+  display: none !important;
+}
+
+/* Classic solid red progress bar fill */
+html[data-webera-site="youtube"][data-webera-era][data-webera-classic-player="true"] .ytp-play-progress,
+html[data-webera-site="youtube"][data-webera-era][data-webera-classic-player="true"] .ytp-swatch-background-color {
+  background: #cc181e !important;
+  background-image: none !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era][data-webera-classic-player="true"] .ytp-scrubber-button {
+  background: #cc181e !important;
+  border: 1px solid #990000 !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era][data-webera-classic-player="true"] .ytp-chrome-bottom {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0)) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Disable Ambient Mode Glow                                                  */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-era][data-webera-disable-ambient="true"] #cinematics,
+html[data-webera-site="youtube"][data-webera-era][data-webera-disable-ambient="true"] #cinematics-container,
+html[data-webera-site="youtube"][data-webera-era][data-webera-disable-ambient="true"] ytd-watch-flexy #cinematics {
+  display: none !important;
+  opacity: 0 !important;
+}

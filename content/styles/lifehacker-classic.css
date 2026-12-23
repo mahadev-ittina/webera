@@ -1,0 +1,113 @@
+/*
+ * WebEra — Lifehacker Classic (2005–2008) Era Stylesheet (v1.0.0)
+ * Strictly scoped to html[data-webera-site="lifehacker"][data-webera-era].
+ * Archive notes: iconic lime/forest green (#82B541 / #4E8A1D) header with classic
+ * #E86F1F orange call-to-action accents, Verdana blog typography, boxed cards.
+ */
+
+/* Era Fonts — Classic Blog Verdana */
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-classic-fonts="true"],
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-classic-fonts="true"] body {
+  font-family: Verdana, Arial, Helvetica, sans-serif !important;
+}
+
+/* Sharp Corners */
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-sharp-corners="true"] article,
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-sharp-corners="true"] img,
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-sharp-corners="true"] button,
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-sharp-corners="true"] input,
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-sharp-corners="true"] [class*="rounded"] {
+  border-radius: 0 !important;
+}
+
+/* Compact Centered Blog Layout */
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-compact-layout="true"] main {
+  max-width: 980px !important;
+  margin: 0 auto !important;
+  padding: 12px 16px !important;
+  box-sizing: border-box !important;
+}
+
+/* Classic Lifehacker #82B541 / #4E8A1D Green Header Bar */
+html[data-webera-site="lifehacker"][data-webera-era] header {
+  border-top: 4px solid #82b541 !important;
+  border-bottom: 2px solid #4e8a1d !important;
+}
+
+/* Classic 2006–2008 orange accent on CTA buttons */
+html[data-webera-site="lifehacker"][data-webera-era] button[type="submit"],
+html[data-webera-site="lifehacker"][data-webera-era] [class*="cta"] {
+  background: #e86f1f !important;
+  border-color: #c95a12 !important;
+  color: #ffffff !important;
+}
+
+/* Hide Modern Newsletter / Promo / Ad Clutter */
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-hide-clutter="true"] [id*="google_ads"],
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-hide-clutter="true"] [class*="ad-unit"],
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-hide-clutter="true"] [class*="newsletter"],
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-hide-clutter="true"] [class*="commerce-banner"] {
+  display: none !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* LIGHT PALETTE                                                              */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-theme="light"],
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-theme="light"] body,
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-theme="auto"],
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-theme="auto"] body {
+  color-scheme: light !important;
+  background: #eef2e6 !important;
+  color: #222222 !important;
+}
+
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-theme="light"] article,
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-theme="auto"] article {
+  background: #ffffff !important;
+  border: 1px solid #d5dec8 !important;
+  padding: 12px !important;
+  margin-bottom: 12px !important;
+}
+
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-theme="light"] article h2 a,
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-theme="auto"] article h2 a {
+  color: #3a6b12 !important;
+  text-decoration: none !important;
+}
+
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-theme="light"] article h2 a:hover,
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-theme="auto"] article h2 a:hover {
+  color: #e86f1f !important;
+  text-decoration: underline !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* DARK PALETTE                                                               */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-theme="dark"],
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-theme="dark"] body {
+  color-scheme: dark !important;
+  background: #141812 !important;
+  color: #e4e8e0 !important;
+}
+
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-theme="dark"] header,
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-theme="dark"] article {
+  background: #1d231a !important;
+  border: 1px solid #33402c !important;
+  color: #e4e8e0 !important;
+}
+
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-theme="dark"] article h2 a,
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-theme="dark"] h1 {
+  color: #a3d96c !important;
+}
+
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-theme="dark"] p {
+  color: #e4e8e0 !important;
+}
+
+html[data-webera-site="lifehacker"][data-webera-era][data-webera-theme="dark"] article h2 a:hover {
+  color: #f2924e !important;
+}

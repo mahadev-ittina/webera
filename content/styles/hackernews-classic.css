@@ -1,0 +1,90 @@
+/*
+ * WebEra — Hacker News 2007 Classic Era Stylesheet (v1.0.0)
+ * Strictly scoped to html[data-webera-site="hackernews"][data-webera-era].
+ * HN is already timeless — this adds crisp 2007 Verdana density + Dark mode!
+ */
+
+/* Era Fonts — Authentic 2007 Verdana */
+html[data-webera-site="hackernews"][data-webera-era][data-webera-classic-fonts="true"],
+html[data-webera-site="hackernews"][data-webera-era][data-webera-classic-fonts="true"] body,
+html[data-webera-site="hackernews"][data-webera-era][data-webera-classic-fonts="true"] td,
+html[data-webera-site="hackernews"][data-webera-era][data-webera-classic-fonts="true"] .title {
+  font-family: Verdana, Geneva, sans-serif !important;
+}
+
+html[data-webera-site="hackernews"][data-webera-era][data-webera-sharp-corners="true"] input,
+html[data-webera-site="hackernews"][data-webera-era][data-webera-sharp-corners="true"] textarea,
+html[data-webera-site="hackernews"][data-webera-era][data-webera-sharp-corners="true"] button {
+  border-radius: 0 !important;
+}
+
+/* Classic #FF6600 Orange Header */
+html[data-webera-site="hackernews"][data-webera-era] td[bgcolor="#ff6600"] {
+  background: #ff6600 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* LIGHT PALETTE (Authentic 2007 Cream #F6F6EF)                               */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="light"],
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="light"] body,
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="auto"],
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="auto"] body {
+  color-scheme: light !important;
+  background: #ffffff !important;
+}
+
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="light"] #hnmain,
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="auto"] #hnmain {
+  background: #f6f6ef !important;
+  color: #000000 !important;
+}
+
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="light"][data-webera-classic-links="true"] .titleline > a:link,
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="auto"][data-webera-classic-links="true"] .titleline > a:link {
+  color: #000000 !important;
+}
+
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="light"][data-webera-classic-links="true"] .titleline > a:visited,
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="auto"][data-webera-classic-links="true"] .titleline > a:visited {
+  color: #828282 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* DARK PALETTE (Classic Retro HN Dark)                                       */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="dark"],
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="dark"] body {
+  color-scheme: dark !important;
+  background: #111111 !important;
+  color: #e6e6e6 !important;
+}
+
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="dark"] #hnmain {
+  background: #1a1a1a !important;
+  color: #e6e6e6 !important;
+}
+
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="dark"] .titleline > a:link,
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="dark"] .commtext,
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="dark"] .toptext {
+  color: #e6e6e6 !important;
+}
+
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="dark"] .titleline > a:visited {
+  color: #888888 !important;
+}
+
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="dark"] .subtext,
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="dark"] .subtext a,
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="dark"] .sitestr,
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="dark"] .rank {
+  color: #a0a0a0 !important;
+}
+
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="dark"] input,
+html[data-webera-site="hackernews"][data-webera-era][data-webera-theme="dark"] textarea {
+  background: #242424 !important;
+  color: #f0f0f0 !important;
+  border: 1px solid #444444 !important;
+}

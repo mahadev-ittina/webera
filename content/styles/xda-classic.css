@@ -1,0 +1,143 @@
+/*
+ * WebEra — XDA Developers Classic (2003–2008 vBulletin) Era Stylesheet (v1.0.0)
+ * Strictly scoped to html[data-webera-site="xda"][data-webera-era].
+ * Archive notes: vBulletin steel-blue header bars (#2B4C7E), light-blue subheaders (#D1DCEB),
+ * crisp #B0C0D4 borders, Tahoma/Verdana high-density thread tables, #E87C22 orange accents.
+ */
+
+/* Era Fonts — Classic vBulletin Tahoma / Verdana */
+html[data-webera-site="xda"][data-webera-era][data-webera-classic-fonts="true"],
+html[data-webera-site="xda"][data-webera-era][data-webera-classic-fonts="true"] body,
+html[data-webera-site="xda"][data-webera-era][data-webera-classic-fonts="true"] body :not(pre):not(code):not(i):not(svg):not(path) {
+  font-family: Tahoma, Verdana, Arial, sans-serif !important;
+}
+
+/* Sharp Corners */
+html[data-webera-site="xda"][data-webera-era][data-webera-sharp-corners="true"] .block-container,
+html[data-webera-site="xda"][data-webera-era][data-webera-sharp-corners="true"] .structItem,
+html[data-webera-site="xda"][data-webera-era][data-webera-sharp-corners="true"] .message-inner,
+html[data-webera-site="xda"][data-webera-era][data-webera-sharp-corners="true"] .button,
+html[data-webera-site="xda"][data-webera-era][data-webera-sharp-corners="true"] input,
+html[data-webera-site="xda"][data-webera-era][data-webera-sharp-corners="true"] .avatar {
+  border-radius: 0 !important;
+}
+
+/* Dense Classic vBulletin Thread Table Rows */
+html[data-webera-site="xda"][data-webera-era][data-webera-compact-threads="true"] .structItem {
+  padding: 5px 8px !important;
+}
+
+html[data-webera-site="xda"][data-webera-era][data-webera-compact-threads="true"] .structItem-title {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+html[data-webera-site="xda"][data-webera-era][data-webera-compact-threads="true"] .block-header {
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+/* Hide Modern Promo / Ad Slots */
+html[data-webera-site="xda"][data-webera-era][data-webera-hide-clutter="true"] [id*="google_ads"],
+html[data-webera-site="xda"][data-webera-era][data-webera-hide-clutter="true"] .samBannerUnit,
+html[data-webera-site="xda"][data-webera-era][data-webera-hide-clutter="true"] [data-type="ad"] {
+  display: none !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* LIGHT PALETTE (Steel Blue #2B4C7E & Classic XDA Orange #E87C22)            */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="light"],
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="light"] body,
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="auto"],
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="auto"] body {
+  color-scheme: light !important;
+  background: #e9edf2 !important;
+  color: #1f2937 !important;
+}
+
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="light"] .p-nav,
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="light"] .block-header,
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="auto"] .p-nav,
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="auto"] .block-header {
+  background: linear-gradient(to bottom, #3a6099 0%, #2b4c7e 100%) !important;
+  color: #ffffff !important;
+  border-bottom: 2px solid #e87c22 !important;
+}
+
+/* Authentic vBulletin light-blue table sub-headers (#D1DCEB) */
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="light"] .block-filterBar,
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="light"] .block-minorHeader,
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="auto"] .block-filterBar,
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="auto"] .block-minorHeader {
+  background: #d1dceb !important;
+  color: #2b4c7e !important;
+  border-bottom: 1px solid #b0c0d4 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="light"] .block-container,
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="auto"] .block-container {
+  background: #ffffff !important;
+  border: 1px solid #b0c0d4 !important;
+}
+
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="light"] .structItem,
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="auto"] .structItem {
+  border-bottom: 1px solid #cbd5e1 !important;
+}
+
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="light"] .structItem:nth-child(even),
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="auto"] .structItem:nth-child(even) {
+  background: #f5f7fa !important;
+}
+
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="light"] .structItem-title a,
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="auto"] .structItem-title a {
+  color: #1e4273 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* DARK PALETTE                                                               */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="dark"],
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="dark"] body {
+  color-scheme: dark !important;
+  background: #14171c !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="dark"] .p-nav,
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="dark"] .block-header {
+  background: linear-gradient(to bottom, #2c3f5c 0%, #1e2c42 100%) !important;
+  color: #ffffff !important;
+  border-bottom: 2px solid #e87c22 !important;
+}
+
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="dark"] .block-filterBar,
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="dark"] .block-minorHeader {
+  background: #253041 !important;
+  color: #c9d8ec !important;
+  border-bottom: 1px solid #374151 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="dark"] .block-container {
+  background: #1c2128 !important;
+  border: 1px solid #374151 !important;
+}
+
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="dark"] .structItem {
+  border-bottom: 1px solid #2d3748 !important;
+}
+
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="dark"] .structItem:nth-child(even) {
+  background: #212730 !important;
+}
+
+html[data-webera-site="xda"][data-webera-era][data-webera-theme="dark"] .structItem-title a {
+  color: #7eb3ff !important;
+}

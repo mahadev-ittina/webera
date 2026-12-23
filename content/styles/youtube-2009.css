@@ -1,0 +1,585 @@
+/*
+ * WebEra — YouTube 2009 Classic (Web 2.0) Era (v0.2.0)
+ * Narrow centered boxed layout, Arial/Tahoma fonts, #0033CC blue links,
+ * silver beveled buttons, and non-destructive box-shadow thumbnail frames.
+ */
+
+/* -------------------------------------------------------------------------- */
+/* Era Fonts — Real 2009 Arial/Helvetica & Tahoma (overrides YouTube Sans)    */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-era="2009"] {
+  --yt-sans-font: Arial, Helvetica, sans-serif !important;
+  --yt-font-family: Arial, Helvetica, sans-serif !important;
+  --ytd-font-family: Arial, Helvetica, sans-serif !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] body,
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-app,
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-app :not(svg):not(path):not(g):not(use) {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] button,
+html[data-webera-site="youtube"][data-webera-era="2009"] input,
+html[data-webera-site="youtube"][data-webera-era="2009"] select,
+html[data-webera-site="youtube"][data-webera-era="2009"] yt-tab-shape {
+  font-family: Tahoma, Arial, Helvetica, sans-serif !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Narrow Centered 2009 Desktop Layout & No Persistent Left Sidebar           */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] ytd-app,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] ytd-app[guide-persistent-and-visible],
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] ytd-app[mini-guide-visible_] {
+  --ytd-mini-guide-width: 0px !important;
+  --app-drawer-width: 0px !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] ytd-mini-guide-renderer,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] tp-yt-app-drawer#guide,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] #guide,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] ytd-guide-renderer,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] #guide-spacer,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] #guide-wrapper {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-hide-clutter="true"] #page-manager.ytd-app {
+  margin-left: 0 !important;
+}
+
+/* Flatten YouTube's tall fixed playlist sidebar (Watch Later / Liked Videos) into a classic 2009 horizontal header */
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-browse[page-subtype="playlist"] {
+  background: var(--yt-spec-base-background) !important;
+  position: relative !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-browse[page-subtype="playlist"] ytd-playlist-header-renderer {
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  z-index: 2 !important;
+  overflow: hidden !important;
+  width: auto !important;
+  max-width: 1080px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 10px auto 0 !important;
+  padding: 12px 16px !important;
+  border-radius: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-browse[page-subtype="playlist"] ytd-playlist-sidebar-renderer {
+  position: static !important;
+  width: auto !important;
+  max-width: 1080px !important;
+  margin: 10px auto 0 !important;
+  overflow: hidden !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-browse[page-subtype="playlist"] .immersive-header-background-wrapper,
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-browse[page-subtype="playlist"] .immersive-header-background-wrapper-container,
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-browse[page-subtype="playlist"] .background-gradient,
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-browse[page-subtype="playlist"] #background,
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-browse[page-subtype="playlist"] .background-image,
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-browse[page-subtype="playlist"] yt-page-header-view-model .yt-page-header-view-model__page-header-background,
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-browse[page-subtype="playlist"] #header.ytd-browse {
+  display: none !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-browse[page-subtype="playlist"] .immersive-header-container,
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-browse[page-subtype="playlist"] .immersive-header-content {
+  position: static !important;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-browse[page-subtype="playlist"] ytd-hero-playlist-thumbnail-renderer {
+  max-width: 168px !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-browse[page-subtype="playlist"] .metadata-wrapper {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-browse[page-subtype="playlist"] ytd-two-column-browse-results-renderer {
+  display: block !important;
+  padding-left: 0 !important;
+  margin: 0 auto 24px !important;
+  max-width: 1080px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-browse[page-subtype="playlist"] ytd-playlist-header-renderer,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-browse[page-subtype="playlist"] ytd-playlist-header-renderer,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-browse[page-subtype="playlist"] ytd-playlist-header-renderer,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-browse[page-subtype="playlist"] #primary,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-browse[page-subtype="playlist"] #primary,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-browse[page-subtype="playlist"] #primary {
+  background: #ffffff !important;
+  border: 1px solid #cccccc !important;
+  color: #111111 !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] ytd-browse[page-subtype="playlist"] ytd-playlist-header-renderer,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-browse[page-subtype="playlist"] ytd-playlist-header-renderer,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] ytd-browse[page-subtype="playlist"] #primary,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-browse[page-subtype="playlist"] #primary {
+  background: #181818 !important;
+  border: 1px solid #3b3b3b !important;
+  color: #eaeaea !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-browse[page-subtype="playlist"] #primary {
+  position: relative !important;
+  z-index: 3 !important;
+  margin-top: 8px !important;
+  padding: 8px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-2009-nav="true"] #guide-button {
+  display: none !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-2009-nav="true"] #page-manager.ytd-app {
+  margin-top: calc(var(--ytd-masthead-height, 56px) + 30px) !important;
+}
+
+/* Classic 2009 Horizontal Top Navigation Strip */
+html[data-webera-site="youtube"][data-webera-era="2009"] #webera-2009-topnav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 30px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #bbbbbb;
+  background: linear-gradient(to bottom, #f7f7f7 0%, #dddddd 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] #webera-2009-topnav .webera-nav-link {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 12px;
+  font-family: Tahoma, Arial, Helvetica, sans-serif !important;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0033cc;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 2px 2px 0 0;
+  white-space: nowrap;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] #webera-2009-topnav .webera-nav-link:hover {
+  text-decoration: underline;
+  background: rgba(255, 255, 255, 0.55);
+  border-color: #cccccc;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] #webera-2009-topnav .webera-nav-link.is-active {
+  color: #111111;
+  background: #ffffff;
+  border-color: #bbbbbb;
+  border-top: 2px solid #cc181e;
+  border-bottom-color: #ffffff;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] #webera-2009-topnav,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] #webera-2009-topnav {
+  border-bottom-color: #3b3b3b;
+  background: linear-gradient(to bottom, #2c2c2c 0%, #1d1d1d 100%);
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] #webera-2009-topnav .webera-nav-link,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] #webera-2009-topnav .webera-nav-link {
+  color: #6ea8fe;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] #webera-2009-topnav .webera-nav-link:hover,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] #webera-2009-topnav .webera-nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #444444;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] #webera-2009-topnav .webera-nav-link.is-active,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] #webera-2009-topnav .webera-nav-link.is-active {
+  color: #eaeaea;
+  background: #141414;
+  border-color: #3b3b3b;
+  border-top: 2px solid #cc181e;
+  border-bottom-color: #141414;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer #contents {
+  max-width: 1080px !important;
+  margin: 10px auto 24px !important;
+  padding: 12px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-watch-flexy #columns {
+  max-width: 1120px !important;
+  margin: 0 auto !important;
+}
+
+/* Non-destructive thumbnail frame using box-shadow (NEVER set padding!) */
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] a#thumbnail.ytd-thumbnail,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] yt-thumbnail-view-model,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] a#thumbnail.ytd-thumbnail,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] yt-thumbnail-view-model {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px #cccccc !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] a#thumbnail.ytd-thumbnail,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] yt-thumbnail-view-model,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] a#thumbnail.ytd-thumbnail,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] yt-thumbnail-view-model {
+  box-shadow: 0 0 0 2px #1c1c1c, 0 0 0 3px #484848 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* LIGHT PALETTE (Explicit Light OR Auto when YouTube is Light)               */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"],
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"],
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-app,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-app,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"],
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-app {
+  color-scheme: light !important;
+  --yt-spec-base-background: #eeeeee !important;
+  --yt-spec-raised-background: #ffffff !important;
+  --yt-spec-menu-background: #ffffff !important;
+  --yt-spec-general-background-a: #eeeeee !important;
+  --yt-spec-general-background-b: #e6e6e6 !important;
+  --yt-spec-general-background-c: #dddddd !important;
+  --yt-spec-brand-background-primary: #ffffff !important;
+  --yt-spec-brand-background-secondary: #f9f9f9 !important;
+  --yt-spec-brand-background-solid: #ffffff !important;
+  --yt-spec-text-primary: #111111 !important;
+  --yt-spec-text-secondary: #555555 !important;
+  --yt-spec-text-disabled: #888888 !important;
+  --yt-spec-icon-active-other: #333333 !important;
+  --yt-spec-icon-inactive: #666666 !important;
+  --yt-spec-10-percent-layer: rgba(0, 0, 0, 0.1) !important;
+  --yt-spec-outline: #cccccc !important;
+  --yt-spec-badge-chip-background: #eeeeee !important;
+  --yt-spec-button-chip-background-hover: #dddddd !important;
+  --yt-spec-additive-background: rgba(0, 0, 0, 0.05) !important;
+  background-color: #eeeeee !important;
+  color: #111111 !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer #contents,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer #contents {
+  background: #ffffff !important;
+  border: 1px solid #cccccc !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-masthead,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-masthead,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-masthead {
+  background: linear-gradient(to bottom, #ffffff 0%, #e5e5e5 100%) !important;
+  border-bottom: 1px solid #bbbbbb !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-searchbox #container,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] .ytSearchboxComponentInputBox,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-searchbox #container,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] .ytSearchboxComponentInputBox {
+  background: #ffffff !important;
+  border: 1px solid #999999 !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+  color: #111111 !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] #search-icon-legacy,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] .ytSearchboxComponentSearchButton,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] #search-icon-legacy,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] .ytSearchboxComponentSearchButton {
+  background: linear-gradient(to bottom, #ffffff 0%, #dcdcdc 100%) !important;
+  border: 1px solid #999999 !important;
+  border-left: none !important;
+  color: #222222 !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] #guide-content,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-mini-guide-renderer,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] #guide-content,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-mini-guide-renderer {
+  background: #f9f9f9 !important;
+  border-right: 1px solid #cccccc !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-guide-entry-renderer[active] #endpoint,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-guide-entry-renderer[active] tp-yt-paper-item,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-guide-entry-renderer[active] #endpoint,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-guide-entry-renderer[active] tp-yt-paper-item {
+  background: #ffffcc !important;
+  border-left: 3px solid #cc181e !important;
+  font-weight: 700 !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] #video-title,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] a#video-title-link,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] .yt-lockup-metadata-view-model__title,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] .yt-lockup-metadata-view-model-wiz__title,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] h3 a,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] #video-title,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] a#video-title-link,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] .yt-lockup-metadata-view-model__title,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] .yt-lockup-metadata-view-model-wiz__title,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] h3 a {
+  color: #0033cc !important;
+  font-weight: 700 !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] #video-title:hover,
+html[data-webera-site="youtube"][data-webera-era="2009"] a#video-title-link:hover,
+html[data-webera-site="youtube"][data-webera-era="2009"] .yt-lockup-metadata-view-model__title:hover,
+html[data-webera-site="youtube"][data-webera-era="2009"] .yt-lockup-metadata-view-model-wiz__title:hover,
+html[data-webera-site="youtube"][data-webera-era="2009"] h3 a:hover {
+  text-decoration: underline !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-rich-grid-media #content,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] yt-lockup-view-model,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-rich-grid-media #content,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] yt-lockup-view-model {
+  background: #f9f9f9 !important;
+  border: 1px solid #d6d6d6 !important;
+  padding: 6px !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-watch-metadata #title,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-watch-metadata #top-row,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-watch-metadata #description,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-comments #sections,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-watch-flexy #secondary-inner,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-watch-metadata #title,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-watch-metadata #top-row,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-watch-metadata #description,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-comments #sections,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-watch-flexy #secondary-inner {
+  background: #ffffff !important;
+  border: 1px solid #cccccc !important;
+  padding: 10px 12px !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-watch-metadata #description,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-watch-metadata #description {
+  background: #f8f8f8 !important;
+  margin-top: 8px !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-watch-metadata #actions button.yt-spec-button-shape-next--tonal,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="light"] ytd-menu-renderer button.yt-spec-button-shape-next--tonal,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-watch-metadata #actions button.yt-spec-button-shape-next--tonal,
+html:not([dark])[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-menu-renderer button.yt-spec-button-shape-next--tonal {
+  background: linear-gradient(to bottom, #ffffff 0%, #e0e0e0 100%) !important;
+  border: 1px solid #bbbbbb !important;
+  border-radius: 3px !important;
+  color: #222222 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* DARK PALETTE (Explicit Dark OR Auto when YouTube is Dark)                  */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"],
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] ytd-app,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"],
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-app {
+  color-scheme: dark !important;
+  --yt-spec-base-background: #111111 !important;
+  --yt-spec-raised-background: #1b1b1b !important;
+  --yt-spec-menu-background: #1f1f1f !important;
+  --yt-spec-general-background-a: #111111 !important;
+  --yt-spec-general-background-b: #1b1b1b !important;
+  --yt-spec-general-background-c: #252525 !important;
+  --yt-spec-brand-background-primary: #1b1b1b !important;
+  --yt-spec-brand-background-secondary: #151515 !important;
+  --yt-spec-brand-background-solid: #1b1b1b !important;
+  --yt-spec-text-primary: #eaeaea !important;
+  --yt-spec-text-secondary: #b0b0b0 !important;
+  --yt-spec-text-disabled: #777777 !important;
+  --yt-spec-icon-active-other: #eaeaea !important;
+  --yt-spec-icon-inactive: #a0a0a0 !important;
+  --yt-spec-outline: #3b3b3b !important;
+  background-color: #111111 !important;
+  color: #eaeaea !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer #contents,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer #contents {
+  background: #181818 !important;
+  border: 1px solid #3b3b3b !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] ytd-masthead,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-masthead {
+  background: linear-gradient(to bottom, #2a2a2a 0%, #1a1a1a 100%) !important;
+  border-bottom: 1px solid #3b3b3b !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] #guide-content,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] ytd-mini-guide-renderer,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] #guide-content,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-mini-guide-renderer {
+  background: #151515 !important;
+  border-right: 1px solid #3b3b3b !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] #video-title,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] a#video-title-link,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] .yt-lockup-metadata-view-model__title,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] .yt-lockup-metadata-view-model-wiz__title,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] h3 a,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] #video-title,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] a#video-title-link,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] .yt-lockup-metadata-view-model__title,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] .yt-lockup-metadata-view-model-wiz__title,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] h3 a {
+  color: #6ea8fe !important;
+  font-weight: 700 !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] ytd-rich-grid-media #content,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] yt-lockup-view-model,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-rich-grid-media #content,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] yt-lockup-view-model {
+  background: #1f1f1f !important;
+  border: 1px solid #3b3b3b !important;
+  padding: 6px !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] ytd-watch-metadata #title,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] ytd-watch-metadata #top-row,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] ytd-watch-metadata #description,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] ytd-comments #sections,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] ytd-watch-flexy #secondary-inner,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-watch-metadata #title,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-watch-metadata #top-row,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-watch-metadata #description,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-comments #sections,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-watch-flexy #secondary-inner {
+  background: #1b1b1b !important;
+  border: 1px solid #3b3b3b !important;
+  padding: 10px 12px !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] ytd-watch-metadata #actions button.yt-spec-button-shape-next--tonal,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="dark"] ytd-menu-renderer button.yt-spec-button-shape-next--tonal,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-watch-metadata #actions button.yt-spec-button-shape-next--tonal,
+html[dark][data-webera-site="youtube"][data-webera-era="2009"][data-webera-theme="auto"] ytd-menu-renderer button.yt-spec-button-shape-next--tonal {
+  background: linear-gradient(to bottom, #3a3a3a 0%, #242424 100%) !important;
+  border: 1px solid #4d4d4d !important;
+  border-radius: 3px !important;
+  color: #eaeaea !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-watch-metadata #title {
+  border-bottom: none !important;
+  margin-bottom: 0 !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"] ytd-watch-metadata #above-the-fold {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Authentic 2009 Brushed-Silver Video Player Skin                            */
+/* -------------------------------------------------------------------------- */
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"] #movie_player {
+  border: 1px solid #000000 !important;
+  border-radius: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"] .html5-video-player .ytp-chrome-bottom {
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  padding: 0 10px !important;
+  box-sizing: border-box !important;
+  background: linear-gradient(to bottom, #f2f2f2 0%, #dcdcdc 48%, #c6c6c6 52%, #b8b8b8 100%) !important;
+  border-top: 1px solid #8c8c8c !important;
+  box-shadow: inset 0 1px 0 #ffffff !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"] .ytp-chrome-controls .ytp-button {
+  border-right: 1px solid rgba(0, 0, 0, 0.12) !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"] .ytp-chrome-controls svg path,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"] .ytp-chrome-controls .ytp-svg-fill {
+  fill: #222222 !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"] .ytp-time-display,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"] .ytp-time-current,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"] .ytp-time-duration,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"] .ytp-time-separator,
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"] .ytp-chapter-title-content {
+  color: #222222 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"] .ytp-progress-bar-container {
+  left: 0 !important;
+  width: 100% !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"] .ytp-progress-list {
+  height: 7px !important;
+  background: #444444 !important;
+  border: 1px solid #777777 !important;
+  box-sizing: border-box !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"] .ytp-load-progress {
+  background: #888888 !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"] .ytp-play-progress {
+  background: #cc181e !important;
+  background-image: none !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"] .ytp-scrubber-button {
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #dcdcdc 60%, #999999 100%) !important;
+  border: 1px solid #444444 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"] .ytp-volume-slider-track {
+  background: #666666 !important;
+}
+
+html[data-webera-site="youtube"][data-webera-era="2009"][data-webera-classic-player="true"] .ytp-volume-slider-handle {
+  background: #222222 !important;
+}
