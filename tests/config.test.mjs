@@ -8,6 +8,8 @@ const WebEraConfig = require('../shared/config.js');
 const ALL_SITE_IDS = [
   'youtube',
   'reddit',
+  'twitter',
+  'facebook',
   'github',
   'stackoverflow',
   'arstechnica',
@@ -16,9 +18,9 @@ const ALL_SITE_IDS = [
   'hackernews',
 ];
 
-test('all 8 classic sites are registered with valid storage keys', () => {
+test('all 10 classic sites are registered with valid storage keys', () => {
   const sites = WebEraConfig.getAllSites();
-  assert.equal(sites.length, 8);
+  assert.equal(sites.length, 10);
   for (const id of ALL_SITE_IDS) {
     const cfg = WebEraConfig.getSiteConfig(id);
     assert.ok(cfg, 'missing site config for ' + id);
@@ -26,12 +28,18 @@ test('all 8 classic sites are registered with valid storage keys', () => {
   }
 });
 
-test('resolveSiteFromHostname matches all 8 sites and rejects spoofed hostnames', () => {
+test('resolveSiteFromHostname matches all 10 sites and rejects spoofed hostnames', () => {
   const cases = [
     ['www.youtube.com', 'youtube'],
     ['  WWW.YOUTUBE.COM ', 'youtube'],
     ['www.reddit.com', 'reddit'],
     ['old.reddit.com', 'reddit'],
+    ['x.com', 'twitter'],
+    ['www.x.com', 'twitter'],
+    ['twitter.com', 'twitter'],
+    ['www.twitter.com', 'twitter'],
+    ['www.facebook.com', 'facebook'],
+    ['web.facebook.com', 'facebook'],
     ['github.com', 'github'],
     ['stackoverflow.com', 'stackoverflow'],
     ['arstechnica.com', 'arstechnica'],
@@ -52,6 +60,10 @@ test('resolveSiteFromHostname matches all 8 sites and rejects spoofed hostnames'
     'evil-youtube.com',
     'www.youtube.com.evil.com',
     'evil-reddit.com',
+    'x.com.evil.com',
+    'evil-twitter.com',
+    'www.facebook.com.evil.com',
+    'phish-facebook.com',
     'github.com.evil.com',
     'fake-stackoverflow.com',
     '',
@@ -90,6 +102,12 @@ test('sanitizeSiteSettings validates YouTube, Reddit, and GitHub eras', () => {
   for (const era of ['modern', '2008', '2013']) {
     assert.equal(WebEraConfig.sanitizeSiteSettings('reddit', { era }).era, era);
     assert.equal(WebEraConfig.sanitizeSiteSettings('github', { era }).era, era);
+  }
+  for (const era of ['modern', '2009', '2013']) {
+    assert.equal(WebEraConfig.sanitizeSiteSettings('twitter', { era }).era, era);
+  }
+  for (const era of ['modern', '2008']) {
+    assert.equal(WebEraConfig.sanitizeSiteSettings('facebook', { era }).era, era);
   }
   assert.equal(WebEraConfig.sanitizeSiteSettings('stackoverflow', { era: '2008' }).era, '2008');
   assert.equal(WebEraConfig.sanitizeSiteSettings('arstechnica', { era: '2008' }).era, '2008');
@@ -133,6 +151,41 @@ test('isValidVideoId validates standard 11-character YouTube IDs only', () => {
   assert.equal(WebEraConfig.isValidVideoId('bad&id=1234'), false);
   assert.equal(WebEraConfig.isValidVideoId('../etc/pass'), false);
   assert.equal(WebEraConfig.isValidVideoId(null), false);
+});
+
+test('sanitizeSiteSettings sanitizes stringKeys and strips control characters', () => {
+  const longInput = '  alpha\u0000, beta\n, ' + 'x'.repeat(400);
+  const cleanTw = WebEraConfig.sanitizeSiteSettings('twitter', { mutedKeywords: longInput });
+  assert.equal(cleanTw.mutedKeywords.length, 300);
+  assert.equal(cleanTw.mutedKeywords.includes('\u0000'), false);
+  assert.equal(cleanTw.mutedKeywords.includes('\n'), false);
+
+  const cleanFb = WebEraConfig.sanitizeSiteSettings('facebook', { mutedKeywords: 12345 });
+  assert.equal(cleanFb.mutedKeywords, '');
+});
+
+test('parseMutedKeywords deduplicates, lowercases, and enforces caps', () => {
+  assert.deepEqual(WebEraConfig.parseMutedKeywords('Crypto, crypto,  GIVEAWAY , , spoiler'), [
+    'crypto',
+    'giveaway',
+    'spoiler',
+  ]);
+  const many = Array.from({ length: 40 }, (_, i) => 'kw' + i).join(',');
+  assert.equal(WebEraConfig.parseMutedKeywords(many).length, 25);
+  const veryLong = 'a'.repeat(80);
+  assert.equal(WebEraConfig.parseMutedKeywords(veryLong)[0].length, 40);
+  assert.deepEqual(WebEraConfig.parseMutedKeywords(null), []);
+});
+
+test('shouldRedirectToFacebookChronological allows root FB home only without feed params', () => {
+  assert.equal(WebEraConfig.shouldRedirectToFacebookChronological('www.facebook.com', '/', ''), true);
+  assert.equal(WebEraConfig.shouldRedirectToFacebookChronological('web.facebook.com', '/', ''), true);
+  assert.equal(WebEraConfig.shouldRedirectToFacebookChronological('www.facebook.com', '/', '?filter=friends&sk=h_chr'), false);
+  assert.equal(WebEraConfig.shouldRedirectToFacebookChronological('www.facebook.com', '/', '?sk=h_chr'), false);
+  assert.equal(WebEraConfig.shouldRedirectToFacebookChronological('www.facebook.com', '/', '?filter=all'), false);
+  assert.equal(WebEraConfig.shouldRedirectToFacebookChronological('www.facebook.com', '/groups/123', ''), false);
+  assert.equal(WebEraConfig.shouldRedirectToFacebookChronological('m.facebook.com', '/', ''), false);
+  assert.equal(WebEraConfig.shouldRedirectToFacebookChronological('evil.com', '/', ''), false);
 });
 
 test('formatCompactCount formats numbers cleanly and guards bad input', () => {
