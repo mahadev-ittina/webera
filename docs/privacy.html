@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — WebEra</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px 16px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        line-height: 1.6;
+        color: #1f2328;
+        background: #f4f4f4;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 28px 32px;
+        background: #ffffff;
+        border: 1px solid #d4d4d4;
+      }
+      h1 {
+        margin-top: 0;
+        font-size: 24px;
+        color: #1b2a4a;
+        border-bottom: 3px solid #cc181e;
+        padding-bottom: 8px;
+      }
+      h2 {
+        margin-top: 24px;
+        font-size: 17px;
+        color: #1b2a4a;
+      }
+      code {
+        padding: 1px 4px;
+        background: #f0f0f0;
+        font-size: 0.92em;
+      }
+      .meta {
+        font-size: 13px;
+        color: #555555;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Privacy Policy — WebEra</h1>
+      <p class="meta"><strong>Effective Date:</strong> December 22, 2026</p>
+
+      <p>
+        WebEra is a browser styling extension designed to let users browse
+        supported websites in classic historical layouts.
+        <strong>WebEra does not collect, sell, track, or transmit personal information.</strong>
+      </p>
+
+      <h2>What Data WebEra Stores</h2>
+      <ul>
+        <li>
+          <strong>Your preferences only:</strong> Selected era, theme mode
+          (Light / Dark / Match Site), and layout toggles for each supported website.
+        </li>
+        <li>
+          <strong>Where it lives:</strong> Stored exclusively in your browser via
+          <code>chrome.storage.sync</code> (managed by Google Chrome). We operate
+          no backend server and never receive your settings.
+        </li>
+      </ul>
+
+      <h2>Network Requests</h2>
+      <ul>
+        <li>
+          <strong>No analytics or tracking:</strong> WebEra contains zero telemetry,
+          zero ads, and zero third-party tracking scripts.
+        </li>
+        <li>
+          <strong>Optional Return YouTube Dislike lookup:</strong> Only when you
+          visit a YouTube video page <em>and</em> have &ldquo;Restore dislike counts&rdquo;
+          enabled, WebEra sends the public 11-character YouTube video ID to
+          <code>https://returnyoutubedislikeapi.com/votes</code> over HTTPS solely
+          to fetch public estimated like/dislike totals. No cookies, account details,
+          or browsing history are sent. You can disable this feature anytime in the
+          WebEra popup.
+        </li>
+      </ul>
+
+      <h2>Permissions Explained</h2>
+      <ul>
+        <li><code>storage</code>: Saves your era and layout settings locally/synced via Chrome.</li>
+        <li><code>activeTab</code>: Shows the controls matching the website currently open when you click the WebEra icon.</li>
+        <li>
+          <strong>Site host permissions:</strong> Applies WebEra&rsquo;s CSS styles
+          strictly on the 8 supported websites (<code>youtube.com</code>,
+          <code>reddit.com</code>, <code>github.com</code>,
+          <code>stackoverflow.com</code>, <code>arstechnica.com</code>,
+          <code>lifehacker.com</code>, <code>xdaforums.com</code>, and
+          <code>news.ycombinator.com</code>).
+        </li>
+      </ul>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about this privacy policy can be submitted via the repository
+        Issues page on GitHub or the support link on the Chrome Web Store listing.
+      </p>
+    </main>
+  </body>
+</html>
