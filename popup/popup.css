@@ -4,7 +4,7 @@
 
 body {
   margin: 0;
-  width: 352px;
+  width: 376px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 13px;
   color: #1f2328;
@@ -101,10 +101,10 @@ body {
   outline-offset: 2px;
 }
 
-/* Site Switcher Grid (4 x 2 for 8 classic sites) */
+/* Site Switcher Grid (5 x 2 for 10 classic sites) */
 .site-switcher {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 5px;
   padding: 7px 12px;
   background: #f0f0f0;
@@ -145,6 +145,16 @@ body {
 .site-pill.is-reddit.is-selected {
   background: #ff4500;
   border-color: #ff4500;
+}
+
+.site-pill.is-twitter.is-selected {
+  background: #1da1f2;
+  border-color: #1a91da;
+}
+
+.site-pill.is-facebook.is-selected {
+  background: #3b5998;
+  border-color: #29447e;
 }
 
 .site-pill.is-github.is-selected {
@@ -432,6 +442,29 @@ body {
 .select-input:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+.setting-row-text {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  cursor: default;
+}
+
+.text-input {
+  width: 100%;
+  padding: 4px 6px;
+  font-size: 11.5px;
+  color: #222222;
+  background: #ffffff;
+  border: 1px solid #c6c6c6;
+  border-radius: 2px;
+}
+
+.text-input:focus {
+  outline: 2px solid #1da1f2;
+  outline-offset: 0;
+  border-color: #1da1f2;
 }
 
 /* Footer */

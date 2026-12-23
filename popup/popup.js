@@ -231,8 +231,9 @@
     for (let i = 0; i < options.length; i += 1) {
       const opt = options[i];
       const isSelect = opt.type === 'select';
-      const row = document.createElement(isSelect ? 'div' : 'label');
-      row.className = 'setting-row';
+      const isText = opt.type === 'text';
+      const row = document.createElement(isSelect || isText ? 'div' : 'label');
+      row.className = isText ? 'setting-row setting-row-text' : 'setting-row';
 
       const copy = document.createElement('span');
       copy.className = 'setting-copy';
@@ -272,6 +273,33 @@
           );
         });
         row.appendChild(select);
+      } else if (isText) {
+        const textInput = document.createElement('input');
+        textInput.type = 'text';
+        textInput.className = 'text-input';
+        textInput.setAttribute('aria-label', opt.label);
+        textInput.maxLength = 300;
+        if (opt.placeholder) {
+          textInput.placeholder = opt.placeholder;
+        }
+        textInput.value = typeof settings[opt.key] === 'string' ? settings[opt.key] : '';
+        const commitText = () => {
+          const patch = {};
+          patch[opt.key] = textInput.value;
+          saveSiteSettings(
+            site.id,
+            Object.assign({}, getCurrentSettings(), patch),
+            'Filter saved'
+          );
+        };
+        textInput.addEventListener('change', commitText);
+        textInput.addEventListener('keydown', (evt) => {
+          if (evt.key === 'Enter') {
+            evt.preventDefault();
+            commitText();
+          }
+        });
+        row.appendChild(textInput);
       } else {
         const check = document.createElement('input');
         check.type = 'checkbox';
