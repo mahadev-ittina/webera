@@ -1,0 +1,162 @@
+{
+  "manifest_version": 3,
+  "name": "WebEra — Classic Web Time Machine",
+  "version": "1.0.0",
+  "description": "Browse YouTube, Reddit, GitHub, Stack Overflow, Ars Technica, Lifehacker, XDA & Hacker News in authentic classic web eras.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://returnyoutubedislikeapi.com/*",
+    "https://www.reddit.com/*",
+    "https://old.reddit.com/*",
+    "https://github.com/*",
+    "https://stackoverflow.com/*",
+    "https://arstechnica.com/*",
+    "https://www.arstechnica.com/*",
+    "https://lifehacker.com/*",
+    "https://www.lifehacker.com/*",
+    "https://xdaforums.com/*",
+    "https://www.xdaforums.com/*",
+    "https://news.ycombinator.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none';"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "WebEra — Classic Web Time Machine",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "content/styles/youtube-base.css",
+        "content/styles/youtube-2009.css",
+        "content/styles/youtube-2013.css",
+        "content/styles/youtube-2016.css"
+      ],
+      "js": [
+        "shared/config.js",
+        "content/youtube.js",
+        "content/engine.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://www.reddit.com/*",
+        "https://old.reddit.com/*"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "content/styles/reddit-base.css",
+        "content/styles/reddit-2008.css",
+        "content/styles/reddit-2013.css"
+      ],
+      "js": [
+        "shared/config.js",
+        "content/reddit.js",
+        "content/engine.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://github.com/*"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "content/styles/github-classic.css"
+      ],
+      "js": [
+        "shared/config.js",
+        "content/engine.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://stackoverflow.com/*"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "content/styles/stackoverflow-classic.css"
+      ],
+      "js": [
+        "shared/config.js",
+        "content/engine.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://arstechnica.com/*",
+        "https://www.arstechnica.com/*"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "content/styles/arstechnica-classic.css"
+      ],
+      "js": [
+        "shared/config.js",
+        "content/engine.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://lifehacker.com/*",
+        "https://www.lifehacker.com/*"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "content/styles/lifehacker-classic.css"
+      ],
+      "js": [
+        "shared/config.js",
+        "content/engine.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://xdaforums.com/*",
+        "https://www.xdaforums.com/*"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "content/styles/xda-classic.css"
+      ],
+      "js": [
+        "shared/config.js",
+        "content/engine.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://news.ycombinator.com/*"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "content/styles/hackernews-classic.css"
+      ],
+      "js": [
+        "shared/config.js",
+        "content/engine.js"
+      ]
+    }
+  ]
+}
