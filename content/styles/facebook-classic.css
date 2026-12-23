@@ -1,0 +1,182 @@
+/* WebEra — Classic Facebook (2008–2009 Blue Era) */
+/* Every rule is strictly scoped to html[data-webera-site="facebook"]. */
+
+/* Algorithm / Filter hiding works in both classic and modern modes */
+html[data-webera-site="facebook"] [data-webera-hidden-post="true"] {
+  display: none !important;
+}
+
+/* ===========================
+   Light Palette & CSS Variables
+   =========================== */
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="light"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="auto"] {
+  --web-wash: #e9ebee !important;
+  --surface-background: #ffffff !important;
+  --card-background: #ffffff !important;
+  --nav-bar-background: #3b5998 !important;
+  --primary-text: #1d2129 !important;
+  --secondary-text: #6d84b4 !important;
+  --accent: #3b5998 !important;
+  --divider: #d8dfea !important;
+}
+
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="light"] body,
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="auto"] body {
+  background: #e9ebee !important;
+  color: #1d2129 !important;
+}
+
+/* Classic Fonts */
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-classic-fonts="true"] body,
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-classic-fonts="true"] [role="main"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-classic-fonts="true"] [role="article"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-classic-fonts="true"] [role="dialog"] {
+  font-family: "Lucida Grande", Tahoma, Verdana, Arial, sans-serif !important;
+}
+
+/* Classic #3B5998 Top Header Bar */
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-classic-header="true"] [role="banner"] {
+  background: #3b5998 !important;
+  border-bottom: 1px solid #1d2a5b !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset !important;
+}
+
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-classic-header="true"] [role="banner"] a,
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-classic-header="true"] [role="banner"] span {
+  color: #ffffff !important;
+}
+
+/* Fail-safe Classic Wordmark */
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-fb-logo="true"] [role="banner"] a[aria-label="Facebook"] svg,
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-fb-logo="true"] [role="banner"] a[href="/"] svg {
+  display: none !important;
+}
+
+html[data-webera-site="facebook"][data-webera-era="2008"] #webera-fb-wordmark {
+  display: inline-block;
+  font-family: "Lucida Grande", Tahoma, Verdana, Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #ffffff;
+  text-transform: lowercase;
+  padding: 2px 6px;
+}
+
+/* Classic Feed Cards, Composer & Comment Boxes */
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="light"] [role="main"] [role="article"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="auto"] [role="main"] [role="article"] {
+  background: #ffffff !important;
+  border: 1px solid #d8dfea !important;
+  box-shadow: none !important;
+}
+
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="light"] [role="main"] a,
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="auto"] [role="main"] a {
+  color: #3b5998;
+}
+
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="light"] [role="article"] [role="textbox"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="auto"] [role="article"] [role="textbox"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="light"] [role="main"] form [role="textbox"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="auto"] [role="main"] form [role="textbox"] {
+  background: #edeff4 !important;
+  border: 1px solid #bdc7d8 !important;
+  color: #1d2129 !important;
+}
+
+/* Classic Share / Post Buttons & Dialog Modals */
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="light"] [role="dialog"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="auto"] [role="dialog"] {
+  background: #ffffff !important;
+  border: 4px solid rgba(82, 82, 82, 0.45) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) !important;
+}
+
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="light"] [role="dialog"] [role="button"][aria-label="Post"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="light"] [role="dialog"] [role="button"][aria-label="Share"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="light"] [role="dialog"] [role="button"][aria-label="Share now"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="auto"] [role="dialog"] [role="button"][aria-label="Post"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="auto"] [role="dialog"] [role="button"][aria-label="Share"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="auto"] [role="dialog"] [role="button"][aria-label="Share now"] {
+  background: #5b74a8 !important;
+  border: 1px solid #29447e !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+/* Sharp 2px Corners */
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-sharp-corners="true"] [role="main"] [role="article"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-sharp-corners="true"] [role="dialog"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-sharp-corners="true"] [role="button"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-sharp-corners="true"] [role="textbox"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-sharp-corners="true"] input {
+  border-radius: 2px !important;
+}
+
+/* Compact Classic Wall Spacing */
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-compact-feed="true"] [role="feed"] > div {
+  margin-bottom: 8px !important;
+}
+
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-compact-feed="true"] [role="main"] [role="article"] {
+  font-size: 12.5px !important;
+  line-height: 1.38 !important;
+}
+
+/* Hide Modern Clutter: Reels & Meta AI */
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-hide-clutter="true"] a[href*="/reel/"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-hide-clutter="true"] a[href*="/reels"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-hide-clutter="true"] a[href*="meta.ai"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-hide-clutter="true"] [aria-label="Reels"] {
+  display: none !important;
+}
+
+/* ===========================
+   Classic Dark Mode
+   =========================== */
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="dark"] {
+  --web-wash: #18191a !important;
+  --surface-background: #242526 !important;
+  --card-background: #242526 !important;
+  --nav-bar-background: #293d6b !important;
+  --primary-text: #e4e6eb !important;
+  --secondary-text: #b0b3b8 !important;
+  --accent: #8ab4f8 !important;
+  --divider: #3a3b3c !important;
+}
+
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="dark"] body {
+  background: #18191a !important;
+  color: #e4e6eb !important;
+}
+
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="dark"][data-webera-classic-header="true"] [role="banner"] {
+  background: #293d6b !important;
+  border-bottom: 1px solid #1b2847 !important;
+}
+
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="dark"] [role="main"] [role="article"] {
+  background: #242526 !important;
+  border: 1px solid #3a3b3c !important;
+  color: #e4e6eb !important;
+}
+
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="dark"] [role="main"] a {
+  color: #8ab4f8;
+}
+
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="dark"] [role="article"] [role="textbox"],
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="dark"] [role="main"] form [role="textbox"] {
+  background: #2a2f3a !important;
+  border: 1px solid #3a3b3c !important;
+  color: #e4e6eb !important;
+}
+
+html[data-webera-site="facebook"][data-webera-era="2008"][data-webera-theme="dark"] [role="dialog"] {
+  background: #242526 !important;
+  border: 3px solid #3a3b3c !important;
+  color: #e4e6eb !important;
+}

@@ -1,0 +1,262 @@
+/* WebEra — Classic Twitter (2009 & 2013) on X.com */
+/* Every rule is strictly scoped to html[data-webera-site="twitter"]. */
+
+/* Algorithm / Filter hiding works in both classic and modern modes */
+html[data-webera-site="twitter"] [data-webera-hidden-post="true"] {
+  display: none !important;
+}
+
+/* ===========================
+   Classic Wordmark (Fail-Safe)
+   =========================== */
+html[data-webera-site="twitter"][data-webera-era][data-webera-tw-logo="true"] header h1 a svg {
+  display: none !important;
+}
+
+html[data-webera-site="twitter"][data-webera-era] #webera-tw-wordmark {
+  display: inline-block;
+  font-family: "Lucida Grande", "Helvetica Neue", Arial, Helvetica, sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #0084b4;
+  text-transform: lowercase;
+  padding: 2px 6px;
+}
+
+html[data-webera-site="twitter"][data-webera-era="2013"] #webera-tw-wordmark {
+  color: #1da1f2;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="dark"] #webera-tw-wordmark {
+  color: #71c9f8;
+}
+
+/* ===========================
+   2009 Classic Sky Theme
+   =========================== */
+html[data-webera-site="twitter"][data-webera-era="2009"][data-webera-theme="light"] body,
+html[data-webera-site="twitter"][data-webera-era="2009"][data-webera-theme="auto"] body {
+  background: linear-gradient(to bottom, #c0deed 0%, #ddeef6 420px, #ddeef6 100%) fixed !important;
+  color: #333333 !important;
+}
+
+html[data-webera-site="twitter"][data-webera-era="2009"][data-webera-classic-fonts="true"] body,
+html[data-webera-site="twitter"][data-webera-era="2009"][data-webera-classic-fonts="true"] [data-testid="tweetText"],
+html[data-webera-site="twitter"][data-webera-era="2009"][data-webera-classic-fonts="true"] [data-testid="User-Name"] {
+  font-family: "Lucida Grande", Arial, Helvetica, sans-serif !important;
+}
+
+html[data-webera-site="twitter"][data-webera-era="2009"][data-webera-theme="light"] [data-testid="primaryColumn"],
+html[data-webera-site="twitter"][data-webera-era="2009"][data-webera-theme="auto"] [data-testid="primaryColumn"] {
+  background: #ffffff !important;
+  border-left: 1px solid #9ec4d6 !important;
+  border-right: 1px solid #9ec4d6 !important;
+}
+
+html[data-webera-site="twitter"][data-webera-era="2009"][data-webera-classic-blue="true"][data-webera-theme="light"] a,
+html[data-webera-site="twitter"][data-webera-era="2009"][data-webera-classic-blue="true"][data-webera-theme="auto"] a {
+  color: #0084b4;
+}
+
+html[data-webera-site="twitter"][data-webera-era="2009"][data-webera-theme="light"] [data-testid="tweetButtonInline"],
+html[data-webera-site="twitter"][data-webera-era="2009"][data-webera-theme="light"] [data-testid="tweetButton"],
+html[data-webera-site="twitter"][data-webera-era="2009"][data-webera-theme="light"] [data-testid="SideNav_NewTweet_Button"],
+html[data-webera-site="twitter"][data-webera-era="2009"][data-webera-theme="auto"] [data-testid="tweetButtonInline"],
+html[data-webera-site="twitter"][data-webera-era="2009"][data-webera-theme="auto"] [data-testid="tweetButton"],
+html[data-webera-site="twitter"][data-webera-era="2009"][data-webera-theme="auto"] [data-testid="SideNav_NewTweet_Button"] {
+  background: linear-gradient(to bottom, #33ccff 0%, #0084b4 100%) !important;
+  border: 1px solid #006f99 !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+/* ===========================
+   2013 Classic Flat Theme
+   =========================== */
+html[data-webera-site="twitter"][data-webera-era="2013"][data-webera-theme="light"] body,
+html[data-webera-site="twitter"][data-webera-era="2013"][data-webera-theme="auto"] body {
+  background: #e6ecf0 !important;
+  color: #14171a !important;
+}
+
+html[data-webera-site="twitter"][data-webera-era="2013"][data-webera-classic-fonts="true"] body,
+html[data-webera-site="twitter"][data-webera-era="2013"][data-webera-classic-fonts="true"] [data-testid="tweetText"],
+html[data-webera-site="twitter"][data-webera-era="2013"][data-webera-classic-fonts="true"] [data-testid="User-Name"] {
+  font-family: "Helvetica Neue", Arial, sans-serif !important;
+}
+
+html[data-webera-site="twitter"][data-webera-era="2013"][data-webera-theme="light"] [data-testid="primaryColumn"],
+html[data-webera-site="twitter"][data-webera-era="2013"][data-webera-theme="auto"] [data-testid="primaryColumn"] {
+  background: #ffffff !important;
+  border-left: 1px solid #e1e8ed !important;
+  border-right: 1px solid #e1e8ed !important;
+}
+
+html[data-webera-site="twitter"][data-webera-era="2013"][data-webera-classic-blue="true"][data-webera-theme="light"] a,
+html[data-webera-site="twitter"][data-webera-era="2013"][data-webera-classic-blue="true"][data-webera-theme="auto"] a {
+  color: #1da1f2;
+}
+
+html[data-webera-site="twitter"][data-webera-era="2013"][data-webera-theme="light"] [data-testid="tweetButtonInline"],
+html[data-webera-site="twitter"][data-webera-era="2013"][data-webera-theme="light"] [data-testid="tweetButton"],
+html[data-webera-site="twitter"][data-webera-era="2013"][data-webera-theme="light"] [data-testid="SideNav_NewTweet_Button"],
+html[data-webera-site="twitter"][data-webera-era="2013"][data-webera-theme="auto"] [data-testid="tweetButtonInline"],
+html[data-webera-site="twitter"][data-webera-era="2013"][data-webera-theme="auto"] [data-testid="tweetButton"],
+html[data-webera-site="twitter"][data-webera-era="2013"][data-webera-theme="auto"] [data-testid="SideNav_NewTweet_Button"] {
+  background: #1da1f2 !important;
+  border: 1px solid #1a91da !important;
+  color: #ffffff !important;
+}
+
+/* Composer Prompt & Classic Box */
+html[data-webera-site="twitter"][data-webera-era] #webera-tw-prompt {
+  font-size: 16px;
+  font-weight: 700;
+  color: #292f33;
+  padding: 6px 12px 2px;
+  background: #e8f5fd;
+  border-bottom: 1px solid #cce6f4;
+}
+
+html[data-webera-site="twitter"][data-webera-era="2009"] #webera-tw-prompt {
+  font-family: "Lucida Grande", Arial, Helvetica, sans-serif;
+  color: #0084b4;
+}
+
+html[data-webera-site="twitter"][data-webera-era="2013"] #webera-tw-prompt {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: #1da1f2;
+}
+
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="dark"] #webera-tw-prompt {
+  background: #192734;
+  border-bottom-color: #38444d;
+  color: #71c9f8;
+}
+
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="light"] [data-testid="primaryColumn"] [data-testid="tweetTextarea_0"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="auto"] [data-testid="primaryColumn"] [data-testid="tweetTextarea_0"] {
+  background: #e8f5fd !important;
+  color: #14171a !important;
+}
+
+/* Classic Tweet Rows */
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="light"] article[data-testid="tweet"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="auto"] article[data-testid="tweet"] {
+  border-bottom: 1px solid #e1e8ed !important;
+}
+
+html[data-webera-site="twitter"][data-webera-era] [data-testid="tweetText"] {
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+}
+
+/* Classic Gold Favorite Star & Green Retweet */
+html[data-webera-site="twitter"][data-webera-era] [data-testid="unlike"],
+html[data-webera-site="twitter"][data-webera-era] [data-testid="unlike"] span,
+html[data-webera-site="twitter"][data-webera-era] [data-testid="unlike"] svg {
+  color: #ffac33 !important;
+  fill: #ffac33 !important;
+}
+
+html[data-webera-site="twitter"][data-webera-era] [data-testid="unretweet"],
+html[data-webera-site="twitter"][data-webera-era] [data-testid="unretweet"] span,
+html[data-webera-site="twitter"][data-webera-era] [data-testid="unretweet"] svg {
+  color: #19cf86 !important;
+  fill: #19cf86 !important;
+}
+
+/* Square Avatars */
+html[data-webera-site="twitter"][data-webera-era][data-webera-sharp-corners="true"] [data-testid="Tweet-User-Avatar"] div,
+html[data-webera-site="twitter"][data-webera-era][data-webera-sharp-corners="true"] [data-testid="Tweet-User-Avatar"] img,
+html[data-webera-site="twitter"][data-webera-era][data-webera-sharp-corners="true"] [data-testid^="UserAvatar-Container-"] div,
+html[data-webera-site="twitter"][data-webera-era][data-webera-sharp-corners="true"] [data-testid^="UserAvatar-Container-"] img {
+  border-radius: 4px !important;
+}
+
+/* Sharp Corners on Buttons, Cards & Media */
+html[data-webera-site="twitter"][data-webera-era][data-webera-sharp-corners="true"] [data-testid="tweetButtonInline"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-sharp-corners="true"] [data-testid="tweetButton"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-sharp-corners="true"] [data-testid="SideNav_NewTweet_Button"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-sharp-corners="true"] [data-testid="tweetPhoto"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-sharp-corners="true"] [data-testid="card.wrapper"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-sharp-corners="true"] [role="menu"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-sharp-corners="true"] [role="dialog"] {
+  border-radius: 4px !important;
+}
+
+/* Share Menus & Quote Tweet Modals */
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="light"] [role="menu"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="auto"] [role="menu"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="light"] [role="dialog"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="auto"] [role="dialog"] {
+  border: 1px solid #c6dbe6 !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16) !important;
+}
+
+html[data-webera-site="twitter"][data-webera-era="2013"][data-webera-theme="light"] [role="menu"],
+html[data-webera-site="twitter"][data-webera-era="2013"][data-webera-theme="light"] [role="dialog"] {
+  border-color: #ccd6dd !important;
+}
+
+/* Hide Modern Clutter: Grok, Premium, Views Analytics */
+html[data-webera-site="twitter"][data-webera-era][data-webera-hide-clutter="true"] [data-testid="AppTabBar_Grok_Link"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-hide-clutter="true"] [data-testid="grokDrawer"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-hide-clutter="true"] a[href="/i/grok"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-hide-clutter="true"] a[href="/i/premium_sign_up"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-hide-clutter="true"] a[href="/i/verified-orgs-signup"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-hide-clutter="true"] a[href$="/analytics"] {
+  display: none !important;
+}
+
+/* Sidebar Classic Cards */
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="light"] [data-testid="sidebarColumn"] section,
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="auto"] [data-testid="sidebarColumn"] section {
+  background: #ffffff !important;
+  border: 1px solid #e1e8ed !important;
+}
+
+/* ===========================
+   Classic Dim Dark Mode
+   =========================== */
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="dark"] body {
+  background: #15202b !important;
+  color: #f7f9f9 !important;
+}
+
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="dark"] [data-testid="primaryColumn"] {
+  background: #192734 !important;
+  border-left: 1px solid #38444d !important;
+  border-right: 1px solid #38444d !important;
+}
+
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="dark"] article[data-testid="tweet"] {
+  border-bottom: 1px solid #38444d !important;
+}
+
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="dark"] [data-testid="sidebarColumn"] section {
+  background: #192734 !important;
+  border: 1px solid #38444d !important;
+}
+
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="dark"] [role="menu"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="dark"] [role="dialog"] {
+  background: #192734 !important;
+  border: 1px solid #38444d !important;
+  color: #f7f9f9 !important;
+}
+
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="dark"][data-webera-classic-blue="true"] a {
+  color: #1da1f2;
+}
+
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="dark"] [data-testid="tweetButtonInline"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="dark"] [data-testid="tweetButton"],
+html[data-webera-site="twitter"][data-webera-era][data-webera-theme="dark"] [data-testid="SideNav_NewTweet_Button"] {
+  background: #1da1f2 !important;
+  border: 1px solid #1a91da !important;
+  color: #ffffff !important;
+}
