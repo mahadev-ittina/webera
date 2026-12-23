@@ -79,13 +79,31 @@
     }
   }
 
+  function hasActiveModernFeature(settings) {
+    if (!settings || !settings.enabled) {
+      return false;
+    }
+    if (
+      settings.restoreDislikes ||
+      settings.chronologicalFeed ||
+      settings.hidePromoted ||
+      settings.hideSuggested
+    ) {
+      return true;
+    }
+    if (typeof config.parseMutedKeywords === 'function') {
+      return config.parseMutedKeywords(settings.mutedKeywords).length > 0;
+    }
+    return false;
+  }
+
   function applyAdapter(settings) {
     if (!adapter) {
       return;
     }
     const shouldRun =
       settings.enabled &&
-      (settings.era !== 'modern' || Boolean(settings.restoreDislikes));
+      (settings.era !== 'modern' || hasActiveModernFeature(settings));
     if (!shouldRun) {
       adapter.cleanup();
       return;
